@@ -644,6 +644,18 @@ html.rv-para .reader{max-width:40em;margin:0 auto}
 .ai-input-row[style*="none"]{display:none!important}
 .comic-filter{display:flex;align-items:center;gap:6px;flex-wrap:wrap;margin:0 0 12px}
 .comic-filter .chip{min-height:30px;font-size:12.5px;padding:0 12px}
+.comic-tabs{display:flex;gap:8px;flex-wrap:wrap;margin:10px 0 12px}
+.comic-tabs .chip{min-height:34px;font-size:13px;padding:0 16px}
+/* 游戏结算：词汇回顾 */
+.gr-review{margin-top:12px;padding:12px 14px;border:1px solid var(--border);border-radius:12px;background:var(--surface);text-align:left}
+.gr-review>b{font:600 13px var(--font);display:block;margin-bottom:8px}
+.gr-words{display:flex;gap:6px;flex-wrap:wrap}
+.gr-word{display:inline-flex;align-items:baseline;gap:4px;font-size:12.5px;
+  border-radius:20px;padding:3px 10px;border:1px solid var(--border);background:var(--surface2)}
+.gr-word i{font-style:normal;font-size:10px;color:var(--muted)}
+.gr-word.ok{border-color:#1FBF72;color:#0B6E4F;background:#E6F7EE}
+.gr-word.mid{border-color:#E0A800;color:#7A5A00;background:#FFF8E1}
+.gr-word.new{border-color:var(--accent);color:var(--brand-deep);background:var(--brand-soft)}
 </style>
 <script>try{ if(/miniProgram/i.test(navigator.userAgent)||/[?&]wx=1/.test(location.search)) document.documentElement.className+=" lz-mini"; }catch(e){}</script>
 <!-- 句子拼装模块 -->
@@ -1517,20 +1529,13 @@ body.no-zh .sent .zh{display:none}
 
   <!-- ============ AI 原创连载 ============ -->
   <section class="view" id="view-serial">
-    <h2 class="sec">📖 AI 原创连载（已下线）</h2>
-    <div class="sub">这个功能已从导航移除。如果你之前生成过章节，仍可在下面查看；要写故事建议用「AI 工具 → 生词故事」。</div>
-    <div class="lang-row" style="margin:10px 0;flex-wrap:wrap" id="serialGenres"></div>
-    <div class="lang-row" style="margin-bottom:10px;flex-wrap:wrap" id="serialLevels"></div>
-    <div class="lang-row" style="margin-bottom:12px">
-      <button class="btn" onclick="serialNewChapter()">写下一章</button>
-      <button class="btn ghost small" onclick="serialReset()">重新开始</button>
-      <span class="tip" style="margin:0" id="serialTip">—</span>
+    <h2 class="sec">📖 历史功能</h2>
+    <div class="sub">「AI 原创连载」已下线，不再占用主界面。现在写故事请用
+      <b>更多 → AI 工具 → 📝 生词故事</b>（用你的生词生成短文，更贴合学习目标）。</div>
+    <div class="lang-row" style="margin-top:10px">
+      <button class="btn" onclick="go('aitools');aitTab&&aitTab('story')">去用生词故事</button>
+      <button class="btn ghost" onclick="go('library')">回主页</button>
     </div>
-    <div class="lang-row" style="margin-bottom:10px;flex-wrap:wrap">
-      <button class="btn ghost small" onclick="serialToBook()">把这一章导入阅读器精读</button>
-      <button class="btn ghost small" onclick="serialSpeak()">朗读最新章节</button>
-    </div>
-    <div id="serialBox" class="serial-box"></div>
   </section>
 
   <!-- ============ RSS 外刊阅读器 ============ -->
@@ -1576,8 +1581,20 @@ body.no-zh .sent .zh{display:none}
 
   <!-- ============ 漫画翻译 ============ -->
   <section class="view" id="view-manga">
-    <h2 class="sec">🖼️ 漫画翻译</h2>
-    <div class="sub">导入自己的漫画图片（可多张），自动识别文字并译成你选的语言。所有图片只在本机处理，不上传。</div>
+    <h2 class="sec">🖼️ 漫画</h2>
+    <div class="comic-tabs">
+      <button class="chip on" id="ctabBrowse" onclick="comicTab('browse')">📚 浏览公版漫画</button>
+      <button class="chip" id="ctabMine" onclick="comicTab('mine')">🌐 翻译我的漫画</button>
+    </div>
+
+    <div id="comicPaneBrowse">
+      <div class="sub">全部为已进入公有领域的作品（来源 Wikimedia Commons）。定位是<b>阅读与欣赏 + 点词查义</b>；
+        老漫画是手写艺术字，机器识别率有限，想要精准翻译请用右侧「翻译我的漫画」。</div>
+    </div>
+
+    <div id="comicPaneMine" style="display:none">
+    <div class="sub">导入自己的漫画（可多张 / ZIP / CBZ / PDF），框选文字区域识别并译成你选的语言。图片只在本机处理，不上传。
+      <b>适合印刷体、截图、课本页</b>；手写艺术字识别率会低一些。</div>
     <div class="lang-row" style="margin:10px 0;flex-wrap:wrap">
       <button class="btn small" onclick="document.getElementById('mangaFile').click()">＋ 选择漫画图片</button>
       <input type="file" id="mangaFile" accept="image/*" multiple style="display:none" onchange="mangaLoad(this)">
@@ -1588,6 +1605,8 @@ body.no-zh .sent .zh{display:none}
       <button class="btn ghost small" onclick="mangaRun()">开始识别与翻译</button>
       <button class="btn ghost small" onclick="mangaClear()">清空</button>
     </div>
+    </div><!-- /comicPaneMine -->
+
     <!-- 内置公有领域漫画（真实素材，非生成） -->
     <div class="comics-sec">
       <div class="comics-head">
@@ -4434,7 +4453,7 @@ const CHANGELOG = [
   ]}
 ];
 function currentVersion(){
-  try{ return (window.LZ_BUILD && window.LZ_BUILD.version) || (typeof APP_VERSION !== "undefined" ? APP_VERSION : "4.3.0"); }catch(e){ return "2.1.0"; }
+  try{ return (window.LZ_BUILD && window.LZ_BUILD.version) || (typeof APP_VERSION !== "undefined" ? APP_VERSION : "4.4.0"); }catch(e){ return "2.1.0"; }
 }
 function renderChangelog(){
   /* 静态 HTML 里写 ${currentVersion()} 是不会被解析的字面量，改成运行时填充 */
@@ -5822,6 +5841,21 @@ function mangaFillSelects(){
 /* ================= 漫画阅读器（封面 → 翻页 → 点字翻译） ================= */
 let CX = { id: null, mode: "v", tapOn: true, zoom: 1, page: 0, pages: [] };
 
+let _comicTab = "browse";
+function comicTab(t){
+  _comicTab = t;
+  const a = document.getElementById("ctabBrowse"), b = document.getElementById("ctabMine");
+  if(a) a.classList.toggle("on", t === "browse");
+  if(b) b.classList.toggle("on", t === "mine");
+  const pa = document.getElementById("comicPaneBrowse"), pb = document.getElementById("comicPaneMine");
+  const shelfA = document.querySelector("#view-manga .comics-sec");
+  const impA = document.getElementById("comicsImported");
+  if(pa) pa.style.display = t === "browse" ? "block" : "none";
+  if(pb) pb.style.display = t === "mine" ? "block" : "none";
+  document.querySelectorAll("#view-manga .comics-sec").forEach(el => { el.style.display = t === "browse" ? "block" : "none"; });
+  if(t === "browse") try{ comicShelfRender(); }catch(e){}
+  if(t === "mine") try{ renderImportedComics(); }catch(e){}
+}
 let _comicLangFilter = "all";
 function comicFilter(lang){
   _comicLangFilter = lang;
@@ -9151,7 +9185,8 @@ function openLangPanel(){
         <h3>🌐 学习语言 / 展示语言</h3>
         <button style="margin-left:auto;background:none;border:none;font-size:22px;color:var(--muted);cursor:pointer" onclick="closeLangPanel()">×</button>
       </div>
-      <div class="sub">学习语言决定书库、词汇测试、点词与拼装；展示语言决定界面语言与译文目标。生词本与阅读进度按学习语言分开保存。</div>
+      <div class="sub">学习语言决定书库、词汇测试、点词与拼装；展示语言决定界面语言与译文目标。
+        <b>生词本、错词本、游戏进度、阅读记录都按学习语言单独保存，互不干扰。</b></div>
       <div class="tip" style="margin:6px 0 0">全站共 ${LANS_TOTAL()} 本书；其中 ${(window.LZ_LOCAL_BOOKS||[]).length} 本已内置全文，可完全离线阅读（书卡标「📶 已内置全文」）。</div>
       <div style="font:600 13px var(--font);margin:10px 0 6px">学习语言</div>
       <div class="lang-grid">
@@ -9707,9 +9742,48 @@ function gameSpeak(word){
 
 /* ---------- ① 消消乐 ---------- */
 let GM = { pairs: [], picked: [], done: 0, miss: 0, t0: 0, timer: null };
+/* 结算页「本局词汇回顾」：把这一局出现的词按状态标色，并给一键加入复习 */
+function gameReviewHTML(words){
+  if(!words || !words.length) return "";
+  try{
+    const vs = wordStates() || {};
+    const rows = words.slice(0, 12).map(x => {
+      const w = String(x && (x.w || x.text) || "").toLowerCase();
+      if(!w) return "";
+      const st = (vs["st_" + w] || vs[w] || {}).st;
+      const label = st === 2 ? "已掌握" : st === 1 ? "学习中" : st === -1 ? "忽略" : "新词";
+      const cls = st === 2 ? "ok" : st === 1 ? "mid" : "new";
+      return `<span class="gr-word ${cls}">${escHtml(w)}<i>${label}</i></span>`;
+    }).join("");
+    return `<div class="gr-review">
+      <b>本局词汇回顾</b>
+      <div class="gr-words">${rows}</div>
+      <div class="lang-row" style="margin-top:8px">
+        <button class="btn small" onclick="gameReviewToReview(${escAttr(JSON.stringify(words.map(x => (x && (x.w || x.text)) || "").filter(Boolean).slice(0,12)))})">把「新词 / 学习中」加入复习</button>
+      </div>
+    </div>`;
+  }catch(e){ return ""; }
+}
+function gameReviewToReview(ws){
+  let n = 0;
+  try{
+    const st = wordStates();
+    for(const w of (ws || [])){
+      const low = String(w).toLowerCase();
+      const k = "st_" + low;
+      if(!st[k]) { st[k] = { w: low, st: 1, n: 1, at: Date.now() }; n++; }
+      else if(st[k].st === 2) { st[k].st = 1; st[k].at = Date.now(); n++; }
+    }
+    localStorage.setItem(pk(langKey("wordstate")), JSON.stringify(st));
+    toast(n ? ("已把 " + n + " 个词设为学习中，会出现在复习里") : "这些词已经在复习队列里了");
+  }catch(e){ toast("加入失败"); }
+}
+
 function gmNew(){
+  try{ GM.words = []; }catch(e){}
   const words = gameWords(8);
   if(words.length < 4){ toast("词库太小，先去阅读器点几个词"); return; }
+  GM.words = words.map(x => ({ w: x.w }));
   GM.pairs = words;
   GM.picked = []; GM.done = 0; GM.miss = 0;
   const cells = [];
@@ -9762,7 +9836,8 @@ function gmPick(i){
       clearInterval(GM.timer);
       const tip = document.getElementById("gmTip");
       const s = Math.floor((Date.now() - GM.t0) / 1000);
-      if(tip) tip.innerHTML = `🎉 <b>全部消完！</b>用时 ${s} 秒，错配 ${GM.miss} 次。${GM.miss===0?"零失误，太强了。":""}`;
+      if(tip) tip.innerHTML = `🎉 <b>全部消完！</b>用时 ${s} 秒，错配 ${GM.miss} 次。${GM.miss===0?"零失误，太强了。":""}`
+        + gameReviewHTML(GM.words || []);
     }
   } else {
     GM.miss++; gmHud();
@@ -9858,6 +9933,7 @@ function mmFlip(i){
 let SP = { queue: [], cur: null, right: 0, wrong: 0, round: 0 };
 function spNew(){
   SP.queue = gameWords(20);
+  SP.words = SP.queue.map(x => ({ w: x.w }));
   if(!SP.queue.length){ toast("词库为空"); return; }
   SP.right = 0; SP.wrong = 0; SP.round = 0;
   spNext();
@@ -9865,7 +9941,8 @@ function spNew(){
 function spNext(){
   if(!SP.queue.length){
     const fb = document.getElementById("spFb");
-    if(fb) fb.innerHTML = `🎉 <b>这一局结束</b> 拼对 ${SP.right} · 拼错 ${SP.wrong}`;
+    if(fb) fb.innerHTML = `🎉 <b>这一局结束</b> 拼对 ${SP.right} · 拼错 ${SP.wrong}`
+      + gameReviewHTML(SP.words || []);
     return;
   }
   SP.cur = SP.queue.shift();
@@ -9919,6 +9996,7 @@ function spSkip(){ if(SP.cur){ SP.wrong++; spSubmit.call(null); } spNext(); }
 const GK_N = 9;
 let GK = { board: [], me: 0, ai: 0, turn: "me", pending: null, over: false };
 function gkNew(){
+  try{ GK.words = []; }catch(e){}
   GK.board = Array.from({length: GK_N}, () => Array(GK_N).fill(0));   /* 0 空 1 我 2 AI */
   GK.me = 0; GK.ai = 0; GK.turn = "me"; GK.pending = null; GK.over = false;
   gkRender();
@@ -9960,7 +10038,12 @@ function gkAnswer(picked, correct){
     GK.board[p.y][p.x] = 1; GK.me++;
     coinAdd(2, "游戏");
     gkRender();
-    if(gkWin(1)){ GK.over = true; coinAdd(20, "游戏胜利"); toast("🎉 你赢了！"); return; }
+    if(gkWin(1)){
+    GK.over = true; coinAdd(20, "游戏胜利"); toast("🎉 你赢了！");
+    const tip = document.getElementById("gkTip");
+    if(tip) tip.innerHTML = `<b>🎉 你赢了</b>` + gameReviewHTML(GK.words || []);
+    return;
+  }
     GK.turn = "ai";
     const turn = document.getElementById("gkTurn"); if(turn) turn.textContent = "AI 思考中…";
     setTimeout(gkAiMove, 500);
@@ -10201,7 +10284,7 @@ function go(name){
   if(name==="bookchat") bcBookName();
   if(name==="tutor"){ renderTutorScenes(); if(!_tuHistory.length) tuStart(); }
   if(name==="serial") renderSerialControls();
-  if(name==="manga"){ mangaFillSelects(); comicShelfRender(); }
+  if(name==="manga"){ mangaFillSelects(); comicShelfRender(); try{ comicTab(_comicTab || "browse"); }catch(e){} }
   if(name==="rss"){ rssFill(); if(!_rssItems.length) rssLoad(); }
   if(name==="aitools") renderAitBody();
   if(name==="game-match") gmNew();
@@ -14397,7 +14480,17 @@ function renderVocab(){
   const lv = store.level;
   const head = lv ? `<div class="rec-banner">🎓 当前词汇等级 <b>${lv}</b>
       <button class="btn ghost small" onclick="go('test')">重新测试</button></div>` : "";
-  if(!v.length){ el.innerHTML = head+`<div class="empty">还没有生词。去试读里点几个单词试试～</div>`; return; }
+  if(!v.length){
+    el.innerHTML = head + `<div class="empty-cta">
+      <div class="empty-t">生词本还是空的</div>
+      <div class="sub">生词本收的是<b>你主动点过的词</b>。打开一本书，在正文里点任意单词 → 点「＋ 加入生词本」就进来了。<br>
+        之后所有游戏、复习、测试都从生词本取词。</div>
+      <div class="lang-row" style="justify-content:center;margin-top:10px">
+        <button class="btn" onclick="go('library')">去书城打开一本</button>
+        <button class="btn ghost" onclick="go('read-list')">看我在读的</button>
+      </div></div>`;
+    return;
+  }
   el.innerHTML = head + v.map((x,i)=>`
     <div class="vitem">
       <span class="w">${x.w}</span>

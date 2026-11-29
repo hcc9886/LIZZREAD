@@ -1,1 +1,1 @@
-window.LZ_BUILD={version:"4.3.0",build:"2026-11-30"};
+window.LZ_BUILD={version:"4.4.0",build:"2026-11-30"};
