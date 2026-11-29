@@ -4395,7 +4395,7 @@ const CHANGELOG = [
   ]}
 ];
 function currentVersion(){
-  try{ return (window.LZ_BUILD && window.LZ_BUILD.version) || (typeof APP_VERSION !== "undefined" ? APP_VERSION : "4.1.1"); }catch(e){ return "2.1.0"; }
+  try{ return (window.LZ_BUILD && window.LZ_BUILD.version) || (typeof APP_VERSION !== "undefined" ? APP_VERSION : "4.2.0"); }catch(e){ return "2.1.0"; }
 }
 function renderChangelog(){
   const host = document.getElementById("changelogBody");
@@ -8730,48 +8730,75 @@ function _decodeEnt(t){
 function pressParseHtml(html){
   const out = [];
   const seen = new Set();
-  const NAV = /^(Home|News|Sport|Sports|Business|Culture|Opinion|World|UK|US|Politics|Money|Life|Travel|Style|Food|Science|Tech|Technology|Health|Education|Video|Podcast|Newsletter|Subscribe|Sign in|Log in|Menu|Search|Help|About|Contact|Privacy|Terms|Cookie|Archive|Weather|Jobs|Shop|All|More)$/i;
+  const NAVWORD = /^(Home|News|Sport|Sports|Business|Culture|Opinion|World|UK|US|Politics|Money|Life|Travel|Style|Food|Science|Tech|Technology|Health|Education|Video|Podcast|Newsletter|Subscribe|Sign ?in|Log ?in|Menu|Search|Help|About|Contact|Privacy|Terms|Cookie|Archive|Weather|Jobs|Shop|All|More|Advertise|Careers|Donate|Support|Feedback|Accessibility|Complaints|Corrections|Tax|YouTube|Facebook|Twitter|Instagram|LinkedIn|TikTok)$/i;
+  /* 文章链接的通用特征：路径里有日期段 / 多层路径 / 长 slug */
+  const looksArticle = (href) => {
+    if(!href || href === "#" || /^(javascript:|mailto:|tel:)/.test(href)) return false;
+    try{
+      const u = new URL(href, "https://example.com/");
+      const path = u.pathname;
+      if(path === "/" || path.length < 8) return false;
+      if(/\/(20\d\d)\/|\/(19\d\d)\//.test(path)) return true;          /* /2026/nov/28/... */
+      const segs = path.split("/").filter(Boolean);
+      if(segs.length >= 3) return true;
+      if(segs.length && segs[segs.length - 1].length >= 24) return true;      /* 长 slug */
+      return false;
+    }catch(e){ return false; }
+  };
   const push = (title, href) => {
     const t = _decodeEnt(String(title || "")).replace(/\s+/g, " ").trim();
-    if(t.length < 24 || t.length > 130) return;
-    if(NAV.test(t)) return;
-    if(seen.has(t.toLowerCase())) return;
-    const wc = t.split(/\s+/).length;
-    if(wc < 4) return;                       /* 太短的多半是栏目名 */
-    if(/^[a-z]/.test(t)) return;
-    if(/[。！？]$/.test(t) && wc < 6) return;
+    if(t.length < 26 || t.length > 140) return false;
+    if(NAVWORD.test(t)) return false;
+    if(seen.has(t.toLowerCase())) return false;
+    const words = t.split(/\s+/);
+    if(words.length < 4) return false;
+    if(/^[a-z]/.test(t)) return false;
+    if(/[|·]$/.test(t)) return false;
+    if(/(^|\s)(Terms|Privacy|Cookies|Conditions|Newsletter|Subscribe|edition|Editions)(\s|$)/i.test(t)) return false;
     seen.add(t.toLowerCase());
     out.push({ title: t, link: href || "" });
+    return true;
+  };
+  const inChrome = (el) => {
+    try{ return !!(el.closest && el.closest("nav, footer, header, aside, form, [role=navigation], [class*='footer'], [class*='-nav'], [class*='menu'], [class*='cookie']")); }
+    catch(e){ return false; }
   };
   let doc = null;
   try{ doc = new DOMParser().parseFromString(html, "text/html"); }catch(e){}
   if(doc){
-    /* ① 最可信：标题标签里的链接 */
-    let anchors = [...doc.querySelectorAll("h1 a, h2 a, h3 a, h4 a, [class*='headline'] a, [class*='title'] a")]
-      .filter(a => (a.textContent || "").trim().length >= 24);
-    /* ② 文章区域内的链接 */
-    if(anchors.length < 5){
-      anchors = [...doc.querySelectorAll("article a, [class*='article'] a, [class*='story'] a, [class*='card'] a, main a")]
-        .filter(a => (a.textContent || "").trim().length >= 24);
-    }
-    /* ③ 最后才用全部链接 */
-    if(anchors.length < 5) anchors = [...doc.querySelectorAll("a[href]")];
-    for(const a of anchors){
+    /* 统一策略：遍历所有链接，文字取 textContent → aria-label → title，
+       再用「链接像不像文章」来筛，避免只依赖某种特定的标题标签结构。 */
+    for(const a of doc.querySelectorAll("a[href]")){
       if(out.length >= 24) break;
-      const h = a.getAttribute("href") || "";
-      if(!h || h === "#" || /^(javascript:|mailto:)/.test(h)) continue;
-      push(a.textContent, h);
+      if(inChrome(a)) continue;
+      const href = a.getAttribute("href") || "";
+      if(!looksArticle(href)) continue;
+      /* 依次试：aria-label（很多站只放在这里）→ 可见文字 → title */
+      const cands = [
+        (a.getAttribute("aria-label") || "").trim(),
+        (a.textContent || "").trim(),
+        (a.getAttribute("title") || "").trim()
+      ].filter(Boolean);
+      for(const c of cands){ if(push(c, href)) break; }
     }
   }
+  /* 正则兜底（没有 DOMParser 时）：先抓 <a ...> 开标签，再分别取 href / aria-label / 文本 */
   if(!out.length){
-    const re = /<(?:h1|h2|h3)[^>]*>\s*<a[^>]+href="([^"]+)"[^>]*>([\s\S]{20,180}?)<\/a>/gi;
+    const reTag = /<a\b([^>]*)>([\s\S]{0,240}?)<\/a>/gi;
     let m;
-    while((m = re.exec(html)) && out.length < 24) push(m[2].replace(/<[^>]+>/g, " "), m[1]);
-  }
-  if(!out.length){
-    const re = /<a[^>]+href="(https?:\/\/[^"]+)"[^>]*>([\s\S]{24,180}?)<\/a>/gi;
-    let m;
-    while((m = re.exec(html)) && out.length < 24) push(m[2].replace(/<[^>]+>/g, " "), m[1]);
+    while((m = reTag.exec(html)) && out.length < 24){
+      const attrs = m[1] || "";
+      const inner = m[2] || "";
+      const hm = attrs.match(/href\s*=\s*"([^"]+)"/i) || attrs.match(/href\s*=\s*'([^']+)'/i);
+      const href = hm ? hm[1] : "";
+      if(!looksArticle(href)) continue;
+      const am = attrs.match(/aria-label\s*=\s*"([^"]{10,200})"/i) || attrs.match(/title\s*=\s*"([^"]{10,200})"/i);
+      const cands = [
+        am ? am[1] : "",
+        inner.replace(/<[^>]+>/g, " ")
+      ].filter(Boolean);
+      for(const c of cands){ if(push(c, href)) break; }
+    }
   }
   return out;
 }
