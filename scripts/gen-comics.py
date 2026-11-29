@@ -58,6 +58,22 @@ SERIES = [
     ("garfield",        "Garfield",                    "加菲猫",        "Jim Davis"),
 ]
 
+LANG_OF_PREFIX = {
+    "ukiyoe": "ja", "woodblock": "ja", "manga": "ja", "comicsja": "ja",
+    "manhwa": "ko", "comicszh": "zh", "lhh": "zh", "comicszh2": "zh",
+    "lubok": "ru", "comicsru": "ru",
+    "karik": "tr", "arab": "ar", "persian": "fa", "indian": "hi",
+    "bd": "fr", "tintin": "fr", "asterix": "fr",
+    "hist": "es", "quad": "pt", "fum": "it",
+    "child": "en", "fairy": "en", "mini": "la",
+}
+def lang_of(name):
+    low = name.lower()
+    for pre, lg in LANG_OF_PREFIX.items():
+        if low.startswith(pre + "-") or low.startswith(pre + "_"):
+            return lg
+    return "en"
+
 def series_of(name):
     """按文件名前缀识别作品；支持 prefix- / prefix_ 两种写法。"""
     low = name.lower()
@@ -91,7 +107,7 @@ for fn in sorted(os.listdir(CD)):
         "id": stem, "file": "comics/" + fn,
         "t": en, "tzh": zh or en, "date": date,
         "author": author or "Various",
-        "lang": "en", "license": "Public Domain",
+        "lang": lang_of(stem), "license": "Public Domain",
         "src": m.get("src") or ("https://commons.wikimedia.org/wiki/Special:Search?search=" + en.replace(" ", "%20"))
     })
 

@@ -1,5 +1,5 @@
 /* 内置公有领域漫画（来源 Wikimedia Commons，均已校验 LicenseShortName 为 Public Domain）
-   由 scripts/gen-comics.py 自动生成，共 208 期。 */
+   由 scripts/gen-comics.py 自动生成，共 240 期。 */
 window.LZ_COMICS_PD = [
  {
   "id": "allysloper-marie-duval-ally-sloper-an-affair-of-honour-judy-june-24",
@@ -19,7 +19,7 @@ window.LZ_COMICS_PD = [
   "tzh": "阿语漫画",
   "date": "—",
   "author": "Various",
-  "lang": "en",
+  "lang": "ar",
   "license": "Public Domain",
   "src": "https://commons.wikimedia.org/wiki/File%3ACartoon_Network_Arabic_logo.png"
  },
@@ -30,7 +30,7 @@ window.LZ_COMICS_PD = [
   "tzh": "阿语漫画",
   "date": "—",
   "author": "Various",
-  "lang": "en",
+  "lang": "ar",
   "license": "Public Domain",
   "src": "https://commons.wikimedia.org/wiki/File%3ADil_Devrimi_karikat%C3%BCr%C3%BC%2C_Ramiz_G%C3%B6k%C3%A7e.jpg"
  },
@@ -41,9 +41,20 @@ window.LZ_COMICS_PD = [
   "tzh": "阿语漫画",
   "date": "—",
   "author": "Various",
-  "lang": "en",
+  "lang": "ar",
   "license": "Public Domain",
   "src": "https://commons.wikimedia.org/wiki/File%3AOskar_Shmerling._Free_love_%28Forced_marriage%29._Molla_Nasreddin.jpg"
+ },
+ {
+  "id": "asterix-albert-uderzo-tekent-asterix",
+  "file": "comics/asterix-albert-uderzo-tekent-asterix.jpg",
+  "t": "Asterix",
+  "tzh": "高卢英雄",
+  "date": "—",
+  "author": "Various",
+  "lang": "fr",
+  "license": "Public Domain",
+  "src": "https://commons.wikimedia.org/wiki/File%3AAlbert_Uderzo_tekent_Asterix.jpg"
  },
  {
   "id": "asterix-parc-asterix-20",
@@ -52,9 +63,20 @@ window.LZ_COMICS_PD = [
   "tzh": "高卢英雄",
   "date": "—",
   "author": "Various",
-  "lang": "en",
+  "lang": "fr",
   "license": "Public Domain",
   "src": "https://commons.wikimedia.org/wiki/File%3AParc_Asterix_20.jpg"
+ },
+ {
+  "id": "blondie-blondie-circa-september-1978",
+  "file": "comics/blondie-blondie-circa-september-1978.jpg",
+  "t": "Blondie",
+  "tzh": "白朗黛",
+  "date": "—",
+  "author": "Various",
+  "lang": "en",
+  "license": "Public Domain",
+  "src": "https://commons.wikimedia.org/wiki/File%3ABlondie%2C_circa_September_1978.jpg"
  },
  {
   "id": "blondie-bumstead-family-blondie-1968",
@@ -288,6 +310,17 @@ window.LZ_COMICS_PD = [
   "src": "https://commons.wikimedia.org/wiki/File%3ARocket_Ship_X_comic_book.jpg"
  },
  {
+  "id": "cover-rocket-to-the-moon-comic-book",
+  "file": "comics/cover-rocket-to-the-moon-comic-book.jpg",
+  "t": "Comic book cover",
+  "tzh": "漫画封面",
+  "date": "—",
+  "author": "Various",
+  "lang": "en",
+  "license": "Public Domain",
+  "src": "https://commons.wikimedia.org/wiki/File%3ARocket_to_the_Moon_comic_book.jpg"
+ },
+ {
   "id": "dicktracy-big-boy-dick-tracy",
   "file": "comics/dicktracy-big-boy-dick-tracy.jpg",
   "t": "Dick Tracy",
@@ -330,6 +363,17 @@ window.LZ_COMICS_PD = [
   "lang": "en",
   "license": "Public Domain",
   "src": "https://commons.wikimedia.org/wiki/File%3ALorenz_Fr%C3%B8lich_-_Fairy-Tale_Illustration%2C_Interior_with_Gnomes_and_Other_Figures_-_NMH_40-1949_-_Nationalmuseum.jpg"
+ },
+ {
+  "id": "fairy-mu-kpb-035-fairy-tales-by-hans-christian-andersen-01",
+  "file": "comics/fairy-mu-kpb-035-fairy-tales-by-hans-christian-andersen-01.jpg",
+  "t": "Fairy tale illustration",
+  "tzh": "童话插画",
+  "date": "—",
+  "author": "Various",
+  "lang": "en",
+  "license": "Public Domain",
+  "src": "https://commons.wikimedia.org/wiki/File%3AMU_KPB_035_Fairy_Tales_by_Hans_Christian_Andersen_01.jpg"
  },
  {
   "id": "fairy-page-158-illustration-in-more-english-fairy-tales",
@@ -404,9 +448,31 @@ window.LZ_COMICS_PD = [
   "tzh": "印度细密画",
   "date": "—",
   "author": "Various",
-  "lang": "en",
+  "lang": "hi",
   "license": "Public Domain",
   "src": "https://commons.wikimedia.org/wiki/File%3AGanesha_Basohli_miniature_circa_1730_Dubost_p73.jpg"
+ },
+ {
+  "id": "indian-indian-bracelet-with-portrait-miniatures-walters-38665-d",
+  "file": "comics/indian-indian-bracelet-with-portrait-miniatures-walters-38665-d.jpg",
+  "t": "Indian miniature",
+  "tzh": "印度细密画",
+  "date": "—",
+  "author": "Various",
+  "lang": "hi",
+  "license": "Public Domain",
+  "src": "https://commons.wikimedia.org/wiki/File%3AIndian_-_Bracelet_with_Portrait_Miniatures_-_Walters_38665_-_Detail_A.jpg"
+ },
+ {
+  "id": "indian-indian-bracelet-with-portrait-miniatures-walters-38665-o",
+  "file": "comics/indian-indian-bracelet-with-portrait-miniatures-walters-38665-o.jpg",
+  "t": "Indian miniature",
+  "tzh": "印度细密画",
+  "date": "—",
+  "author": "Various",
+  "lang": "hi",
+  "license": "Public Domain",
+  "src": "https://commons.wikimedia.org/wiki/File%3AIndian_-_Bracelet_with_Portrait_Miniatures_-_Walters_38665_-_Open.jpg"
  },
  {
   "id": "indian-indian-courtesan-head-and-shoulders-a-rose-in-her-hand-a",
@@ -415,7 +481,7 @@ window.LZ_COMICS_PD = [
   "tzh": "印度细密画",
   "date": "—",
   "author": "Various",
-  "lang": "en",
+  "lang": "hi",
   "license": "Public Domain",
   "src": "https://commons.wikimedia.org/wiki/File%3AIndian_courtesan%2C_head_and_shoulders%2C_a_rose_in_her_hand_-_Anon%2C_c.1880_-_BL_Add.Or.1879.jpg"
  },
@@ -426,7 +492,7 @@ window.LZ_COMICS_PD = [
   "tzh": "印度细密画",
   "date": "—",
   "author": "Various",
-  "lang": "en",
+  "lang": "hi",
   "license": "Public Domain",
   "src": "https://commons.wikimedia.org/wiki/File%3AIndian_-_Portrait_Miniature_of_an_Indian_Courtesan_-_Walters_38518.jpg"
  },
@@ -437,7 +503,7 @@ window.LZ_COMICS_PD = [
   "tzh": "印度细密画",
   "date": "—",
   "author": "Various",
-  "lang": "en",
+  "lang": "hi",
   "license": "Public Domain",
   "src": "https://commons.wikimedia.org/wiki/File%3AMurugan_by_Raja_Ravi_Varma.jpg"
  },
@@ -448,7 +514,7 @@ window.LZ_COMICS_PD = [
   "tzh": "印度细密画",
   "date": "—",
   "author": "Various",
-  "lang": "en",
+  "lang": "hi",
   "license": "Public Domain",
   "src": "https://commons.wikimedia.org/wiki/File%3APhotograph_of_an_Indian_miniature_painting_depicting_Iltutmish_of_the_Mamluk_Sultanate%2C_published_in_%27Tawarikh-i-Ghuri%27_by_Munshi_Bulaqi_Das_Sahib_%281881%29.jpg"
  },
@@ -459,7 +525,7 @@ window.LZ_COMICS_PD = [
   "tzh": "印度细密画",
   "date": "—",
   "author": "Various",
-  "lang": "en",
+  "lang": "hi",
   "license": "Public Domain",
   "src": "https://commons.wikimedia.org/wiki/File%3AThe_Mughal_prince_Azam_Shah_%281653-1707%29.jpg"
  },
@@ -470,7 +536,7 @@ window.LZ_COMICS_PD = [
   "tzh": "印度细密画",
   "date": "—",
   "author": "Various",
-  "lang": "en",
+  "lang": "hi",
   "license": "Public Domain",
   "src": "https://commons.wikimedia.org/wiki/File%3ATroops_of_29th_Indian_Infantry_Brigade_in_the_trenches%2C_Gallipoli%2C_1915.jpg"
  },
@@ -503,7 +569,7 @@ window.LZ_COMICS_PD = [
   "tzh": "土语漫画",
   "date": "—",
   "author": "Various",
-  "lang": "en",
+  "lang": "tr",
   "license": "Public Domain",
   "src": "https://commons.wikimedia.org/wiki/File%3APunch_Rhodes_Colossus.png"
  },
@@ -651,6 +717,17 @@ window.LZ_COMICS_PD = [
   "src": "https://commons.wikimedia.org/wiki/File%3AKrazy_Kat_1.png"
  },
  {
+  "id": "krazykat-krazy-kat-1916-05-28",
+  "file": "comics/krazykat-krazy-kat-1916-05-28.jpg",
+  "t": "Krazy Kat",
+  "tzh": "疯狂猫",
+  "date": "—",
+  "author": "Various",
+  "lang": "en",
+  "license": "Public Domain",
+  "src": "https://commons.wikimedia.org/wiki/File%3AKrazy_Kat_1916-05-28.jpg"
+ },
+ {
   "id": "krazykat-krazy-kat-1916-07-09",
   "file": "comics/krazykat-krazy-kat-1916-07-09.jpg",
   "t": "Krazy Kat",
@@ -673,6 +750,17 @@ window.LZ_COMICS_PD = [
   "src": "https://commons.wikimedia.org/wiki/File%3AKrazy_Kat_1918-09-07.png"
  },
  {
+  "id": "krazykat-krazy-kat-and-ignatz-1",
+  "file": "comics/krazykat-krazy-kat-and-ignatz-1.jpg",
+  "t": "Krazy Kat",
+  "tzh": "疯狂猫",
+  "date": "—",
+  "author": "Various",
+  "lang": "en",
+  "license": "Public Domain",
+  "src": "https://commons.wikimedia.org/wiki/File%3AKrazy_Kat_and_Ignatz_1.png"
+ },
+ {
   "id": "krazykat-krazy-kat-by-herriman-1921-top-hat",
   "file": "comics/krazykat-krazy-kat-by-herriman-1921-top-hat.jpg",
   "t": "Krazy Kat",
@@ -682,6 +770,17 @@ window.LZ_COMICS_PD = [
   "lang": "en",
   "license": "Public Domain",
   "src": "https://commons.wikimedia.org/wiki/File%3AKrazy_Kat_by_Herriman_1921_-_Top_Hat.jpg"
+ },
+ {
+  "id": "krazykat-krazykat",
+  "file": "comics/krazykat-krazykat.jpg",
+  "t": "Krazy Kat",
+  "tzh": "疯狂猫",
+  "date": "—",
+  "author": "Various",
+  "lang": "en",
+  "license": "Public Domain",
+  "src": "https://commons.wikimedia.org/wiki/File%3AKrazykat.jpg"
  },
  {
   "id": "krazykat-motion-picture-cocktails-advertisement",
@@ -701,7 +800,7 @@ window.LZ_COMICS_PD = [
   "tzh": "连环画",
   "date": "—",
   "author": "Various",
-  "lang": "en",
+  "lang": "zh",
   "license": "Public Domain",
   "src": "https://commons.wikimedia.org/wiki/File%3A195109_1951%E5%B9%B4%E4%B8%8A%E6%B5%B7%E5%B8%82%E6%B0%91%E9%98%85%E8%AF%BB%E8%BF%9E%E7%8E%AF%E7%94%BB.png"
  },
@@ -723,7 +822,7 @@ window.LZ_COMICS_PD = [
   "tzh": "俄语版画",
   "date": "—",
   "author": "Various",
-  "lang": "en",
+  "lang": "ru",
   "license": "Public Domain",
   "src": "https://commons.wikimedia.org/wiki/File%3AChudoLesnoye.jpg"
  },
@@ -734,7 +833,7 @@ window.LZ_COMICS_PD = [
   "tzh": "俄语版画",
   "date": "—",
   "author": "Various",
-  "lang": "en",
+  "lang": "ru",
   "license": "Public Domain",
   "src": "https://commons.wikimedia.org/wiki/File%3AKulikovo_lubok.jpg"
  },
@@ -745,7 +844,7 @@ window.LZ_COMICS_PD = [
   "tzh": "俄语版画",
   "date": "—",
   "author": "Various",
-  "lang": "en",
+  "lang": "ru",
   "license": "Public Domain",
   "src": "https://commons.wikimedia.org/wiki/File%3ALubok_alkonost.JPG"
  },
@@ -756,7 +855,7 @@ window.LZ_COMICS_PD = [
   "tzh": "俄语版画",
   "date": "—",
   "author": "Various",
-  "lang": "en",
+  "lang": "ru",
   "license": "Public Domain",
   "src": "https://commons.wikimedia.org/wiki/File%3AMermenLubok.jpg"
  },
@@ -767,7 +866,7 @@ window.LZ_COMICS_PD = [
   "tzh": "俄语版画",
   "date": "—",
   "author": "Various",
-  "lang": "en",
+  "lang": "ru",
   "license": "Public Domain",
   "src": "https://commons.wikimedia.org/wiki/File%3AMichaelLubok.jpg"
  },
@@ -778,7 +877,7 @@ window.LZ_COMICS_PD = [
   "tzh": "俄语版画",
   "date": "—",
   "author": "Various",
-  "lang": "en",
+  "lang": "ru",
   "license": "Public Domain",
   "src": "https://commons.wikimedia.org/wiki/File%3ARaskolnik.jpg"
  },
@@ -789,7 +888,7 @@ window.LZ_COMICS_PD = [
   "tzh": "日语漫画",
   "date": "—",
   "author": "Various",
-  "lang": "en",
+  "lang": "ja",
   "license": "Public Domain",
   "src": "https://commons.wikimedia.org/wiki/File%3A4-frame_comic_strip_about_sewing_mashine_1953.jpg"
  },
@@ -800,9 +899,20 @@ window.LZ_COMICS_PD = [
   "tzh": "日语漫画",
   "date": "—",
   "author": "Various",
-  "lang": "en",
+  "lang": "ja",
   "license": "Public Domain",
   "src": "https://commons.wikimedia.org/wiki/File%3ABerruguete-Pedro-selfportrait.jpg"
+ },
+ {
+  "id": "manga-kotaro-nagahara",
+  "file": "comics/manga-kotaro-nagahara.jpg",
+  "t": "Manga",
+  "tzh": "日语漫画",
+  "date": "—",
+  "author": "Various",
+  "lang": "ja",
+  "license": "Public Domain",
+  "src": "https://commons.wikimedia.org/wiki/File%3AKotaro_nagahara.jpg"
  },
  {
   "id": "manga-shoujo-november-1910-with-translation",
@@ -811,7 +921,7 @@ window.LZ_COMICS_PD = [
   "tzh": "日语漫画",
   "date": "—",
   "author": "Various",
-  "lang": "en",
+  "lang": "ja",
   "license": "Public Domain",
   "src": "https://commons.wikimedia.org/wiki/File%3AShoujo_November_1910_with_translation.jpg"
  },
@@ -822,7 +932,7 @@ window.LZ_COMICS_PD = [
   "tzh": "韩语漫画",
   "date": "—",
   "author": "Various",
-  "lang": "en",
+  "lang": "ko",
   "license": "Public Domain",
   "src": "https://commons.wikimedia.org/wiki/File%3AManhwa-Yu.Gil-jun-Yahak-01.jpg"
  },
@@ -833,7 +943,7 @@ window.LZ_COMICS_PD = [
   "tzh": "中世纪细密画",
   "date": "—",
   "author": "Various",
-  "lang": "en",
+  "lang": "la",
   "license": "Public Domain",
   "src": "https://commons.wikimedia.org/wiki/File%3AAnatomical_Man.jpg"
  },
@@ -844,7 +954,7 @@ window.LZ_COMICS_PD = [
   "tzh": "中世纪细密画",
   "date": "—",
   "author": "Various",
-  "lang": "en",
+  "lang": "la",
   "license": "Public Domain",
   "src": "https://commons.wikimedia.org/wiki/File%3AEthiopian_Biblical_Manuscript_-_U.Oregon_Museum_Shelf_Mark_10-844_a.jpg"
  },
@@ -855,7 +965,7 @@ window.LZ_COMICS_PD = [
   "tzh": "中世纪细密画",
   "date": "—",
   "author": "Various",
-  "lang": "en",
+  "lang": "la",
   "license": "Public Domain",
   "src": "https://commons.wikimedia.org/wiki/File%3ALunar_phases_al-Biruni.jpg"
  },
@@ -866,7 +976,7 @@ window.LZ_COMICS_PD = [
   "tzh": "中世纪细密画",
   "date": "—",
   "author": "Various",
-  "lang": "en",
+  "lang": "la",
   "license": "Public Domain",
   "src": "https://commons.wikimedia.org/wiki/File%3AMedieval_miniature_book_illustration_of_Bonnacon_%28bonasus_or_bonacho%29_legendary_animal_expelling_caustic_feces_etc._Worksop_Bestiary%2C_ca._1185%2C_Morgan_Library%2C_MS_M.81%2C_f._37r_publicdomainreview.org.jpg"
  },
@@ -877,7 +987,7 @@ window.LZ_COMICS_PD = [
   "tzh": "中世纪细密画",
   "date": "—",
   "author": "Various",
-  "lang": "en",
+  "lang": "la",
   "license": "Public Domain",
   "src": "https://commons.wikimedia.org/wiki/File%3ANibelungenlied_manuscript-k.jpg"
  },
@@ -888,7 +998,7 @@ window.LZ_COMICS_PD = [
   "tzh": "中世纪细密画",
   "date": "—",
   "author": "Various",
-  "lang": "en",
+  "lang": "la",
   "license": "Public Domain",
   "src": "https://commons.wikimedia.org/wiki/File%3AWoman_teaching_geometry.jpg"
  },
@@ -1124,6 +1234,39 @@ window.LZ_COMICS_PD = [
   "src": "https://commons.wikimedia.org/wiki/File%3ALittle_Nemo_1906-10-21.jpg"
  },
  {
+  "id": "nemo-little-nemo-1907-03-31",
+  "file": "comics/nemo-little-nemo-1907-03-31.jpg",
+  "t": "Little Nemo in Slumberland",
+  "tzh": "小尼莫梦游记",
+  "date": "—",
+  "author": "Various",
+  "lang": "en",
+  "license": "Public Domain",
+  "src": "https://commons.wikimedia.org/wiki/File%3ALittle_Nemo_1907-03-31.jpg"
+ },
+ {
+  "id": "nemo-little-nemo-1907-06-30",
+  "file": "comics/nemo-little-nemo-1907-06-30.jpg",
+  "t": "Little Nemo in Slumberland",
+  "tzh": "小尼莫梦游记",
+  "date": "—",
+  "author": "Various",
+  "lang": "en",
+  "license": "Public Domain",
+  "src": "https://commons.wikimedia.org/wiki/File%3ALittle_Nemo_1907-06-30.jpg"
+ },
+ {
+  "id": "nemo-little-nemo-1907-09-01",
+  "file": "comics/nemo-little-nemo-1907-09-01.jpg",
+  "t": "Little Nemo in Slumberland",
+  "tzh": "小尼莫梦游记",
+  "date": "—",
+  "author": "Various",
+  "lang": "en",
+  "license": "Public Domain",
+  "src": "https://commons.wikimedia.org/wiki/File%3ALittle_Nemo_1907-09-01.jpg"
+ },
+ {
   "id": "nemo-little-nemo-1907-09-29",
   "file": "comics/nemo-little-nemo-1907-09-29.jpg",
   "t": "Little Nemo in Slumberland",
@@ -1133,6 +1276,17 @@ window.LZ_COMICS_PD = [
   "lang": "en",
   "license": "Public Domain",
   "src": "https://commons.wikimedia.org/wiki/File%3ALittle_Nemo_1907-09-29.jpg"
+ },
+ {
+  "id": "nemo-little-nemo-1907-10-20",
+  "file": "comics/nemo-little-nemo-1907-10-20.jpg",
+  "t": "Little Nemo in Slumberland",
+  "tzh": "小尼莫梦游记",
+  "date": "—",
+  "author": "Various",
+  "lang": "en",
+  "license": "Public Domain",
+  "src": "https://commons.wikimedia.org/wiki/File%3ALittle_Nemo_1907-10-20.jpg"
  },
  {
   "id": "nemo-little-nemo-1907-11-10",
@@ -1146,6 +1300,28 @@ window.LZ_COMICS_PD = [
   "src": "https://commons.wikimedia.org/wiki/File%3ALittle_Nemo_1907-11-10.jpg"
  },
  {
+  "id": "nemo-little-nemo-1907-11-17",
+  "file": "comics/nemo-little-nemo-1907-11-17.jpg",
+  "t": "Little Nemo in Slumberland",
+  "tzh": "小尼莫梦游记",
+  "date": "—",
+  "author": "Various",
+  "lang": "en",
+  "license": "Public Domain",
+  "src": "https://commons.wikimedia.org/wiki/File%3ALittle_Nemo_1907-11-17.jpg"
+ },
+ {
+  "id": "nemo-little-nemo-1908-01-26",
+  "file": "comics/nemo-little-nemo-1908-01-26.jpg",
+  "t": "Little Nemo in Slumberland",
+  "tzh": "小尼莫梦游记",
+  "date": "—",
+  "author": "Various",
+  "lang": "en",
+  "license": "Public Domain",
+  "src": "https://commons.wikimedia.org/wiki/File%3ALittle_Nemo_1908-01-26.jpg"
+ },
+ {
   "id": "nemo-little-nemo-1908-03-01",
   "file": "comics/nemo-little-nemo-1908-03-01.jpg",
   "t": "Little Nemo in Slumberland",
@@ -1155,6 +1331,28 @@ window.LZ_COMICS_PD = [
   "lang": "en",
   "license": "Public Domain",
   "src": "https://commons.wikimedia.org/wiki/File%3ALittle_Nemo_1908-03-01.jpg"
+ },
+ {
+  "id": "nemo-little-nemo-1908-03-15",
+  "file": "comics/nemo-little-nemo-1908-03-15.jpg",
+  "t": "Little Nemo in Slumberland",
+  "tzh": "小尼莫梦游记",
+  "date": "—",
+  "author": "Various",
+  "lang": "en",
+  "license": "Public Domain",
+  "src": "https://commons.wikimedia.org/wiki/File%3ALittle_Nemo_1908-03-15.jpg"
+ },
+ {
+  "id": "nemo-little-nemo-1908-07-05",
+  "file": "comics/nemo-little-nemo-1908-07-05.jpg",
+  "t": "Little Nemo in Slumberland",
+  "tzh": "小尼莫梦游记",
+  "date": "—",
+  "author": "Various",
+  "lang": "en",
+  "license": "Public Domain",
+  "src": "https://commons.wikimedia.org/wiki/File%3ALittle_Nemo_1908-07-05.jpg"
  },
  {
   "id": "nemo-little-nemo-1908-07-19",
@@ -1177,6 +1375,17 @@ window.LZ_COMICS_PD = [
   "lang": "en",
   "license": "Public Domain",
   "src": "https://commons.wikimedia.org/wiki/File%3ALittle_Nemo_1908-07-19b.jpg"
+ },
+ {
+  "id": "nemo-little-nemo-1908-08-09",
+  "file": "comics/nemo-little-nemo-1908-08-09.jpg",
+  "t": "Little Nemo in Slumberland",
+  "tzh": "小尼莫梦游记",
+  "date": "—",
+  "author": "Various",
+  "lang": "en",
+  "license": "Public Domain",
+  "src": "https://commons.wikimedia.org/wiki/File%3ALittle_Nemo_1908-08-09.jpg"
  },
  {
   "id": "nemo-little-nemo-1908-12-20-panel-6",
@@ -1333,6 +1542,17 @@ window.LZ_COMICS_PD = [
   "src": "https://commons.wikimedia.org/wiki/File%3ALittle_Nemo_in_Slumberland_%281908-07-26%29.jpg"
  },
  {
+  "id": "nemo-little-nemo-in-slumberland-ha-ha-i-see-smugglers-in-the-",
+  "file": "comics/nemo-little-nemo-in-slumberland-ha-ha-i-see-smugglers-in-the-.jpg",
+  "t": "Little Nemo in Slumberland",
+  "tzh": "小尼莫梦游记",
+  "date": "—",
+  "author": "Various",
+  "lang": "en",
+  "license": "Public Domain",
+  "src": "https://commons.wikimedia.org/wiki/File%3ALittle_Nemo_in_slumberland._Ha%21_Ha%21_I_see_smugglers_in_the_distance%21_1910.jpg"
+ },
+ {
   "id": "nemo-little-nemo-in-slumberland-mural-downtown-cincinnati-oh-",
   "file": "comics/nemo-little-nemo-in-slumberland-mural-downtown-cincinnati-oh-.jpg",
   "t": "Little Nemo in Slumberland",
@@ -1482,7 +1702,7 @@ window.LZ_COMICS_PD = [
   "tzh": "波斯细密画",
   "date": "—",
   "author": "Various",
-  "lang": "en",
+  "lang": "fa",
   "license": "Public Domain",
   "src": "https://commons.wikimedia.org/wiki/File%3A16th-century_Persian_miniature_of_Dabbat_al-Ard_%28the_Beast_of_the_Earth%29._Dresd._Eb._445.jpg"
  },
@@ -1493,7 +1713,7 @@ window.LZ_COMICS_PD = [
   "tzh": "波斯细密画",
   "date": "—",
   "author": "Various",
-  "lang": "en",
+  "lang": "fa",
   "license": "Public Domain",
   "src": "https://commons.wikimedia.org/wiki/File%3ABahram_Gur_hunting.jpg"
  },
@@ -1504,7 +1724,7 @@ window.LZ_COMICS_PD = [
   "tzh": "波斯细密画",
   "date": "—",
   "author": "Various",
-  "lang": "en",
+  "lang": "fa",
   "license": "Public Domain",
   "src": "https://commons.wikimedia.org/wiki/File%3AFour_works_by_four_Persian_poets%2C_1582%2C_Shiraz_%28Bodleian_Library%2C_MS._Elliott_239%29_Folio_56a_%28miniature%29.jpg"
  },
@@ -1515,7 +1735,7 @@ window.LZ_COMICS_PD = [
   "tzh": "波斯细密画",
   "date": "—",
   "author": "Various",
-  "lang": "en",
+  "lang": "fa",
   "license": "Public Domain",
   "src": "https://commons.wikimedia.org/wiki/File%3AGushtasp_Displaying_His_Skill_Before_Caesar.jpg"
  },
@@ -1526,7 +1746,7 @@ window.LZ_COMICS_PD = [
   "tzh": "波斯细密画",
   "date": "—",
   "author": "Various",
-  "lang": "en",
+  "lang": "fa",
   "license": "Public Domain",
   "src": "https://commons.wikimedia.org/wiki/File%3AIn_a_wonderfully_realistic_Persian_bath_%28Iran%2C_1556-65%29.jpg"
  },
@@ -1537,7 +1757,7 @@ window.LZ_COMICS_PD = [
   "tzh": "波斯细密画",
   "date": "—",
   "author": "Various",
-  "lang": "en",
+  "lang": "fa",
   "license": "Public Domain",
   "src": "https://commons.wikimedia.org/wiki/File%3ALayla_and_Majnun2.jpg"
  },
@@ -1548,7 +1768,7 @@ window.LZ_COMICS_PD = [
   "tzh": "波斯细密画",
   "date": "—",
   "author": "Various",
-  "lang": "en",
+  "lang": "fa",
   "license": "Public Domain",
   "src": "https://commons.wikimedia.org/wiki/File%3AMan_holding_an_album_-_Muhammad_Qasim.jpg"
  },
@@ -1559,7 +1779,7 @@ window.LZ_COMICS_PD = [
   "tzh": "波斯细密画",
   "date": "—",
   "author": "Various",
-  "lang": "en",
+  "lang": "fa",
   "license": "Public Domain",
   "src": "https://commons.wikimedia.org/wiki/File%3AMiniature_Persian_text_with_English_translation_%28bottom_line%29.jpg"
  },
@@ -1570,7 +1790,7 @@ window.LZ_COMICS_PD = [
   "tzh": "波斯细密画",
   "date": "—",
   "author": "Various",
-  "lang": "en",
+  "lang": "fa",
   "license": "Public Domain",
   "src": "https://commons.wikimedia.org/wiki/File%3APersian-Miniature-by-Behzad.jpg"
  },
@@ -1581,7 +1801,7 @@ window.LZ_COMICS_PD = [
   "tzh": "波斯细密画",
   "date": "—",
   "author": "Various",
-  "lang": "en",
+  "lang": "fa",
   "license": "Public Domain",
   "src": "https://commons.wikimedia.org/wiki/File%3APersian_Musketeer.jpg"
  },
@@ -1592,7 +1812,7 @@ window.LZ_COMICS_PD = [
   "tzh": "波斯细密画",
   "date": "—",
   "author": "Various",
-  "lang": "en",
+  "lang": "fa",
   "license": "Public Domain",
   "src": "https://commons.wikimedia.org/wiki/File%3ARoyal_hunt%2C_Right_side_of_a_double-page_frontispiece_from_the_Shahnameh_of_Shah_Ismail_II.jpg"
  },
@@ -1603,7 +1823,7 @@ window.LZ_COMICS_PD = [
   "tzh": "波斯细密画",
   "date": "—",
   "author": "Various",
-  "lang": "en",
+  "lang": "fa",
   "license": "Public Domain",
   "src": "https://commons.wikimedia.org/wiki/File%3AShah_Nushirvan_bestows_largess_upon_his_minister_Buzurjmihr%2C_Folio_from_the_Great_Mongol_Shahnama.jpg"
  },
@@ -1614,9 +1834,31 @@ window.LZ_COMICS_PD = [
   "tzh": "波斯细密画",
   "date": "—",
   "author": "Various",
-  "lang": "en",
+  "lang": "fa",
   "license": "Public Domain",
   "src": "https://commons.wikimedia.org/wiki/File%3AThree_Persian_miniatures%2C_Qajar_Iran%2C_19th_century.jpg"
+ },
+ {
+  "id": "persian-yusuf-fleeing-the-advances-of-zulaikha",
+  "file": "comics/persian-yusuf-fleeing-the-advances-of-zulaikha.jpg",
+  "t": "Persian miniature",
+  "tzh": "波斯细密画",
+  "date": "—",
+  "author": "Various",
+  "lang": "fa",
+  "license": "Public Domain",
+  "src": "https://commons.wikimedia.org/wiki/File%3AYusuf_fleeing_the_Advances_of_Zulaikha.jpg"
+ },
+ {
+  "id": "pol-1890-bismarcks-ruecktritt",
+  "file": "comics/pol-1890-bismarcks-ruecktritt.jpg",
+  "t": "Political cartoon",
+  "tzh": "政治漫画",
+  "date": "—",
+  "author": "Various",
+  "lang": "en",
+  "license": "Public Domain",
+  "src": "https://commons.wikimedia.org/wiki/File%3A1890_Bismarcks_Ruecktritt.jpg"
  },
  {
   "id": "pol-cartoon-from-the-bulletin-sydney-vol-11-no-531-19-apr-18",
@@ -1663,6 +1905,17 @@ window.LZ_COMICS_PD = [
   "src": "https://commons.wikimedia.org/wiki/File%3AOlive_Oyl_threatens_Popeye.png"
  },
  {
+  "id": "popeye-popeye-debut",
+  "file": "comics/popeye-popeye-debut.jpg",
+  "t": "Popeye",
+  "tzh": "大力水手",
+  "date": "—",
+  "author": "Various",
+  "lang": "en",
+  "license": "Public Domain",
+  "src": "https://commons.wikimedia.org/wiki/File%3APopeye_debut.jpg"
+ },
+ {
   "id": "popeye-popeye-meets-sinbad",
   "file": "comics/popeye-popeye-meets-sinbad.jpg",
   "t": "Popeye",
@@ -1685,6 +1938,17 @@ window.LZ_COMICS_PD = [
   "src": "https://commons.wikimedia.org/wiki/File%3APopeye%2C_the_Ace_of_Space_%281953_Boxoffice_trade_advertisement%29.jpg"
  },
  {
+  "id": "poster-fiat-automobile-vintage-poster-1900",
+  "file": "comics/poster-fiat-automobile-vintage-poster-1900.jpg",
+  "t": "Poster",
+  "tzh": "老海报",
+  "date": "—",
+  "author": "Various",
+  "lang": "en",
+  "license": "Public Domain",
+  "src": "https://commons.wikimedia.org/wiki/File%3AFiat-Automobile-Vintage-Poster-1900.jpg"
+ },
+ {
   "id": "poster-henry-gray-poster-cycles-brillant",
   "file": "comics/poster-henry-gray-poster-cycles-brillant.jpg",
   "t": "Poster",
@@ -1694,6 +1958,17 @@ window.LZ_COMICS_PD = [
   "lang": "en",
   "license": "Public Domain",
   "src": "https://commons.wikimedia.org/wiki/File%3AHenry_Gray_-_Poster_Cycles_Brillant.jpg"
+ },
+ {
+  "id": "poster-henry-gray-poster-cycles-georges-richard",
+  "file": "comics/poster-henry-gray-poster-cycles-georges-richard.jpg",
+  "t": "Poster",
+  "tzh": "老海报",
+  "date": "—",
+  "author": "Various",
+  "lang": "en",
+  "license": "Public Domain",
+  "src": "https://commons.wikimedia.org/wiki/File%3AHenry_Gray_-_Poster_Cycles_Georges_Richard.jpg"
  },
  {
   "id": "poster-louis-rhead-the-sun1",
@@ -1760,6 +2035,17 @@ window.LZ_COMICS_PD = [
   "lang": "en",
   "license": "Public Domain",
   "src": "https://commons.wikimedia.org/wiki/File%3ACartoon_-_Bishop%27s_Breakfast_Table.jpg"
+ },
+ {
+  "id": "punch-death-as-a-ferryman",
+  "file": "comics/punch-death-as-a-ferryman.jpg",
+  "t": "Punch cartoon",
+  "tzh": "讽刺漫画",
+  "date": "—",
+  "author": "Various",
+  "lang": "en",
+  "license": "Public Domain",
+  "src": "https://commons.wikimedia.org/wiki/File%3ADeath_as_a_ferryman.jpg"
  },
  {
   "id": "punch-the-crinoletta-disfigurans-anoldparasite-in-anewform",
@@ -1872,6 +2158,17 @@ window.LZ_COMICS_PD = [
   "src": "https://commons.wikimedia.org/wiki/File%3ARaskolnik.jpg"
  },
  {
+  "id": "stevecanyon-philip-abbott-1958",
+  "file": "comics/stevecanyon-philip-abbott-1958.jpg",
+  "t": "Steve Canyon",
+  "tzh": "史蒂夫峡谷",
+  "date": "—",
+  "author": "Various",
+  "lang": "en",
+  "license": "Public Domain",
+  "src": "https://commons.wikimedia.org/wiki/File%3APhilip_Abbott_1958.jpg"
+ },
+ {
   "id": "strip-1922-0121-krazykat-det-650",
   "file": "comics/strip-1922-0121-krazykat-det-650.jpg",
   "t": "Comic strip",
@@ -1938,6 +2235,28 @@ window.LZ_COMICS_PD = [
   "src": "https://commons.wikimedia.org/wiki/File%3AKatzenjammer_Kids_%281897-12-12%29.jpg"
  },
  {
+  "id": "strip-keeping-up-with-the-joneses-panel",
+  "file": "comics/strip-keeping-up-with-the-joneses-panel.jpg",
+  "t": "Comic strip",
+  "tzh": "连环漫画",
+  "date": "—",
+  "author": "Various",
+  "lang": "en",
+  "license": "Public Domain",
+  "src": "https://commons.wikimedia.org/wiki/File%3AKeeping_up_with_the_Joneses_panel.png"
+ },
+ {
+  "id": "strip-krazy-kat-1916-05-28",
+  "file": "comics/strip-krazy-kat-1916-05-28.jpg",
+  "t": "Comic strip",
+  "tzh": "连环漫画",
+  "date": "—",
+  "author": "Various",
+  "lang": "en",
+  "license": "Public Domain",
+  "src": "https://commons.wikimedia.org/wiki/File%3AKrazy_Kat_1916-05-28.jpg"
+ },
+ {
   "id": "strip-krazy-kat-1916-07-09",
   "file": "comics/strip-krazy-kat-1916-07-09.jpg",
   "t": "Comic strip",
@@ -1991,6 +2310,17 @@ window.LZ_COMICS_PD = [
   "lang": "en",
   "license": "Public Domain",
   "src": "https://commons.wikimedia.org/wiki/File%3ALittle_nemo_panels.jpg"
+ },
+ {
+  "id": "strip-mickey-mouse-and-minnie-mouse-in-wild-waves-1929",
+  "file": "comics/strip-mickey-mouse-and-minnie-mouse-in-wild-waves-1929.jpg",
+  "t": "Comic strip",
+  "tzh": "连环漫画",
+  "date": "—",
+  "author": "Various",
+  "lang": "en",
+  "license": "Public Domain",
+  "src": "https://commons.wikimedia.org/wiki/File%3AMickey_Mouse_and_Minnie_Mouse_in_Wild_Waves_%281929%29.jpg"
  },
  {
   "id": "strip-mickey-mouse-color-stock-poster-celebrity-productions-er",
@@ -2070,13 +2400,24 @@ window.LZ_COMICS_PD = [
   "src": "https://commons.wikimedia.org/wiki/File%3AWalt_Disney_Mickey_Mouse%2C_Building_a_Building%2C_1.jpg"
  },
  {
+  "id": "strip-walt-disney-with-film-roll-and-mickey-mouse-on-his-right",
+  "file": "comics/strip-walt-disney-with-film-roll-and-mickey-mouse-on-his-right.jpg",
+  "t": "Comic strip",
+  "tzh": "连环漫画",
+  "date": "—",
+  "author": "Various",
+  "lang": "en",
+  "license": "Public Domain",
+  "src": "https://commons.wikimedia.org/wiki/File%3AWalt_Disney_with_film_roll_and_Mickey_Mouse_on_his_right_arm%2C_year_1935.jpg"
+ },
+ {
   "id": "tintin-herge-italie-1965-linus",
   "file": "comics/tintin-herge-italie-1965-linus.jpg",
   "t": "Tintin",
   "tzh": "丁丁历险记",
   "date": "—",
   "author": "Various",
-  "lang": "en",
+  "lang": "fr",
   "license": "Public Domain",
   "src": "https://commons.wikimedia.org/wiki/File%3AHerge-Italie-1965-Linus.png"
  },
@@ -2087,7 +2428,7 @@ window.LZ_COMICS_PD = [
   "tzh": "丁丁历险记",
   "date": "—",
   "author": "Various",
-  "lang": "en",
+  "lang": "fr",
   "license": "Public Domain",
   "src": "https://commons.wikimedia.org/wiki/File%3ALes_Cigares_du_Pharaon.png"
  },
@@ -2142,7 +2483,7 @@ window.LZ_COMICS_PD = [
   "tzh": "浮世绘",
   "date": "—",
   "author": "Various",
-  "lang": "en",
+  "lang": "ja",
   "license": "Public Domain",
   "src": "https://commons.wikimedia.org/wiki/File%3AKitagawa_Utamaro_ukiyo-e_woodblock_print.jpg"
  },
@@ -2153,7 +2494,7 @@ window.LZ_COMICS_PD = [
   "tzh": "浮世绘",
   "date": "—",
   "author": "Various",
-  "lang": "en",
+  "lang": "ja",
   "license": "Public Domain",
   "src": "https://commons.wikimedia.org/wiki/File%3AKuniyoshi_Kuzunoha.jpg"
  },
@@ -2164,7 +2505,7 @@ window.LZ_COMICS_PD = [
   "tzh": "浮世绘",
   "date": "—",
   "author": "Various",
-  "lang": "en",
+  "lang": "ja",
   "license": "Public Domain",
   "src": "https://commons.wikimedia.org/wiki/File%3ASumo-Ukiyo-e-Utagawa_Kunisada-1854.jpg"
  },
@@ -2175,7 +2516,7 @@ window.LZ_COMICS_PD = [
   "tzh": "浮世绘",
   "date": "—",
   "author": "Various",
-  "lang": "en",
+  "lang": "ja",
   "license": "Public Domain",
   "src": "https://commons.wikimedia.org/wiki/File%3AThe_Third_Princess.jpg"
  },
@@ -2186,7 +2527,7 @@ window.LZ_COMICS_PD = [
   "tzh": "浮世绘",
   "date": "—",
   "author": "Various",
-  "lang": "en",
+  "lang": "ja",
   "license": "Public Domain",
   "src": "https://commons.wikimedia.org/wiki/File%3AUtagawa-kuniyoshi-108-heroes-of-the-suikoden-kumonryu-shishin-japanese-woodblock-print-ukiyo-e-2128406.jpg"
  },
@@ -2255,6 +2596,17 @@ window.LZ_COMICS_PD = [
   "lang": "en",
   "license": "Public Domain",
   "src": "https://commons.wikimedia.org/wiki/File%3AYellow_Kid_November_1_1896_Bryan_McKinley_election.jpg"
+ },
+ {
+  "id": "yellowkid-yellowkid",
+  "file": "comics/yellowkid-yellowkid.jpg",
+  "t": "The Yellow Kid",
+  "tzh": "黄孩子",
+  "date": "—",
+  "author": "Various",
+  "lang": "en",
+  "license": "Public Domain",
+  "src": "https://commons.wikimedia.org/wiki/File%3AYellowKid.jpeg"
  },
  {
   "id": "zh-2009-3022-74-a-shanghai-manhua",

@@ -630,6 +630,20 @@ html.rv-para .reader{max-width:40em;margin:0 auto}
 .rw-more-senses .linkbtn{font-size:12.5px;color:var(--brand-deep);background:none;border:none;cursor:pointer;padding:2px 0}
 .rw-extra{margin-top:4px}
 .gr-main{font-size:14px;line-height:1.8;margin-top:3px;color:var(--text)}
+/* 实时刷新状态条 */
+.live-bar{display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin:10px 0 12px;
+  padding:9px 14px;border:1px solid var(--border);border-radius:10px;background:var(--surface2);font-size:12.5px}
+.live-dot{width:8px;height:8px;border-radius:50%;background:#1FBF72;box-shadow:0 0 0 3px rgba(31,191,114,.18);
+  animation:livePulse 1.6s infinite}
+@keyframes livePulse{0%{box-shadow:0 0 0 0 rgba(31,191,114,.45)}70%{box-shadow:0 0 0 7px rgba(31,191,114,0)}100%{box-shadow:0 0 0 0 rgba(31,191,114,0)}}
+/* 空状态引导卡 */
+.empty-cta{padding:26px 18px;text-align:center;border:1px dashed var(--border);border-radius:14px;
+  background:var(--surface2);margin:12px 0}
+.empty-cta .empty-t{font:600 15px var(--font);margin-bottom:6px}
+.empty-cta .sub{font-size:13px;line-height:1.8;color:var(--muted)}
+.ai-input-row[style*="none"]{display:none!important}
+.comic-filter{display:flex;align-items:center;gap:6px;flex-wrap:wrap;margin:0 0 12px}
+.comic-filter .chip{min-height:30px;font-size:12.5px;padding:0 12px}
 </style>
 <script>try{ if(/miniProgram/i.test(navigator.userAgent)||/[?&]wx=1/.test(location.search)) document.documentElement.className+=" lz-mini"; }catch(e){}</script>
 <!-- 句子拼装模块 -->
@@ -1469,6 +1483,14 @@ body.no-zh .sent .zh{display:none}
       <span class="tip" style="margin:0" id="bcBook">当前书：—</span>
       <button class="btn ghost small" style="margin-left:auto" onclick="bcClear()">清空对话</button>
     </div>
+    <div id="bcEmpty" class="empty-cta" style="display:none">
+      <div class="empty-t">还没有选中一本书</div>
+      <div class="sub">这个功能会拿「你正在读的那本书」的原文片段回答问题。<br>先去书城或「我读过的」打开一本，再回来提问。</div>
+      <div class="lang-row" style="justify-content:center;margin-top:10px">
+        <button class="btn" onclick="go('library')">去书城选一本</button>
+        <button class="btn ghost" onclick="go('read-list')">看我在读的</button>
+      </div>
+    </div>
     <div id="bcLog" class="ai-log"></div>
     <div class="ai-input-row">
       <input id="bcInput" class="ai-input" placeholder="例如：这本书的核心主题是什么？" onkeydown="if(event.key==='Enter')bcAsk()">
@@ -1515,6 +1537,12 @@ body.no-zh .sent .zh{display:none}
   <section class="view" id="view-rss">
     <h2 class="sec">📰 外刊 RSS 阅读</h2>
     <div class="sub">订阅公开 RSS 源，直接在这里读全文摘要，点标题可进阅读器精读（点词、翻译、朗读全可用）。</div>
+    <div class="live-bar" id="rssLive">
+      <span class="live-dot"></span>
+      <b>实时更新</b>
+      <span class="tip" style="margin:0" id="rssLiveStat">抓到的时间会显示在下方</span>
+      <button class="btn ghost small" style="margin-left:auto" onclick="rssLoad()">立即刷新</button>
+    </div>
     <div class="lang-row" style="margin:10px 0;flex-wrap:wrap" id="rssTabs"></div>
     <div class="lang-row" style="margin-bottom:10px;flex-wrap:wrap">
       <select class="chip" id="rssFeed" style="width:auto;max-width:72%"></select>
@@ -1566,6 +1594,7 @@ body.no-zh .sent .zh{display:none}
         <b>📚 内置公版漫画</b>
         <span class="tip" style="margin:0">JPG 真实漫画页 · 公有领域 · 可离线</span>
       </div>
+      <div class="comic-filter" id="comicFilter"></div>
       <div id="comicsGrid" class="comics-grid" style="min-height:180px"></div>
     </div>
 
@@ -1787,6 +1816,7 @@ body.no-zh .sent .zh{display:none}
       <button class="btn small" style="margin-left:auto" onclick="mmNew()">换一局</button>
     </div>
     <div id="mmBoard" class="mm-board" style="min-height:380px"></div>
+    <div id="mmTip" class="wq-feedback" style="margin-top:10px"></div>
   </section>
 
   <!-- ============ 游戏三：听音拼写 ============ -->
@@ -1794,7 +1824,8 @@ body.no-zh .sent .zh{display:none}
     <div class="page-head">
       <button class="back" onclick="go('library')">← 返回主页</button>
       <h2 class="sec">🔊 听音拼写</h2>
-      <div class="sub">听一遍读音，把单词拼出来。拼错会告诉你差在哪。</div>
+      <div class="sub">听一遍读音，把单词拼出来。拼错会告诉你差在哪，并把这个词加回生词本。</div>
+      <div class="tip" style="margin:4px 0 0">词库来源：<span id="spSrc">—</span></div>
     </div>
     <div class="gm-bar">
       <span>✅ 拼对 <b id="spRight">0</b></span>
@@ -1821,6 +1852,7 @@ body.no-zh .sent .zh{display:none}
       <button class="back" onclick="go('library')">← 返回主页</button>
       <h2 class="sec">⚫ 单词五子棋</h2>
       <div class="sub">每落一子要先答对一个单词。答对才能落子，答错轮到对手。先连成五个就赢。</div>
+      <div class="tip" style="margin:4px 0 0">词库来源：<span id="gkSrc">—</span> · AI 强度：<span id="gkLevel">—</span></div>
     </div>
     <div class="gm-bar">
       <span>你 <b id="gkMe">0</b> 子</span>
@@ -1899,7 +1931,7 @@ body.no-zh .sent .zh{display:none}
   <!-- ============ 更新记录 ============ -->
   <section class="view" id="view-changelog">
     <h2 class="sec">🆕 更新记录</h2>
-    <div class="sub">当前版本 v${currentVersion()}。每次更新都会记在这里，点「立即更新」可强制拉取最新版。</div>
+    <div class="sub">当前版本 <b id="clVersion">—</b>。每次更新都会记在这里，点「立即更新」可强制拉取最新版。</div>
     <div class="lang-row" style="margin:10px 0 14px">
       <button class="btn small" onclick="applyUpdateNow()">立即更新</button>
       <button class="btn ghost small" onclick="checkAppUpdate(true)">检查更新</button>
@@ -1948,6 +1980,13 @@ body.no-zh .sent .zh{display:none}
   <section class="view" id="view-press">
     <h2 class="sec">📰 外刊与新闻</h2>
     <div class="sub">按学习语言挑选的报纸与外刊。点「头条」看今日要闻，点标题直接在站内精读。</div>
+    <div class="live-bar" id="pressLive">
+      <span class="live-dot"></span>
+      <b>实时更新</b>
+      <span class="tip" style="margin:0" id="pressLiveStat">每 5 分钟自动刷新一次头条</span>
+      <button class="btn ghost small" style="margin-left:auto" onclick="pressRefreshAll()">立即刷新</button>
+      <button class="btn ghost small" onclick="toggleLive()" id="liveToggle">自动刷新：开</button>
+    </div>
     <div class="press-tabs" id="pressTabs"></div>
     <div class="press-list" id="pressList"></div>
   </section>
@@ -4395,9 +4434,12 @@ const CHANGELOG = [
   ]}
 ];
 function currentVersion(){
-  try{ return (window.LZ_BUILD && window.LZ_BUILD.version) || (typeof APP_VERSION !== "undefined" ? APP_VERSION : "4.2.0"); }catch(e){ return "2.1.0"; }
+  try{ return (window.LZ_BUILD && window.LZ_BUILD.version) || (typeof APP_VERSION !== "undefined" ? APP_VERSION : "4.3.0"); }catch(e){ return "2.1.0"; }
 }
 function renderChangelog(){
+  /* 静态 HTML 里写 ${currentVersion()} 是不会被解析的字面量，改成运行时填充 */
+  const vEl = document.getElementById("clVersion");
+  if(vEl) vEl.textContent = "v" + currentVersion();
   const host = document.getElementById("changelogBody");
   if(!host) return;
   const seen = localStorage.getItem("lz_seen_version") || "";
@@ -5145,14 +5187,14 @@ function grammarExplain(sentence){
 }
 /* ================= 语法本：收藏句子里的语法点 ================= */
 function grammarSavedOf(){
-  try{ return JSON.parse(localStorage.getItem(pk("grammar_saved")) || "[]"); }catch(e){ return []; }
+  try{ return JSON.parse(localStorage.getItem(pk(langKey("grammar_saved"))) || "[]"); }catch(e){ return []; }
 }
 function grammarToggle(tag, btn){
   const list = grammarSavedOf();
   const i = list.indexOf(tag);
   if(i >= 0){ list.splice(i, 1); btn.classList.remove("on"); btn.textContent = "＋ " + tag; toast("已移出语法本"); }
   else { list.push(tag); btn.classList.add("on"); btn.textContent = "✓ " + tag; toast("已收进语法本：" + tag); }
-  try{ localStorage.setItem(pk("grammar_saved"), JSON.stringify(list)); }catch(e){}
+  try{ localStorage.setItem(pk(langKey("grammar_saved")), JSON.stringify(list)); }catch(e){}
   const c = document.getElementById("grTagCount");
   if(c) c.textContent = list.length;
 }
@@ -5625,6 +5667,78 @@ function rssParse(xml){
     return out;
   }catch(e){ return []; }
 }
+/* ================= 实时刷新：外刊 / RSS =================
+   外刊头条和 RSS 都做"多久刷新一次 + 上次刷新时间"的可见状态，
+   并在页面可见时按间隔自动拉取（切走标签页就暂停，省流量）。 */
+const LIVE_KEY = "lz_live_on";
+let _liveTimer = null;
+let _lastPressAt = 0, _lastRssAt = 0;
+function liveOn(){ try{ return localStorage.getItem(LIVE_KEY) !== "0"; }catch(e){ return true; } }
+function setLiveOn(v){ try{ localStorage.setItem(LIVE_KEY, v ? "1" : "0"); }catch(e){} }
+function toggleLive(){
+  const next = !liveOn();
+  setLiveOn(next);
+  const btn = document.getElementById("liveToggle");
+  if(btn) btn.textContent = "自动刷新：" + (next ? "开" : "关");
+  const st = document.getElementById("pressLiveStat");
+  if(st) st.textContent = next ? "每 5 分钟自动刷新一次头条" : "已关闭自动刷新，可点「立即刷新」";
+  toast(next ? "已开启自动刷新" : "已关闭自动刷新");
+  startLiveLoop();
+}
+function fmtAgo(ts){
+  if(!ts) return "还没刷新过";
+  const s = Math.floor((Date.now() - ts) / 1000);
+  if(s < 60) return s + " 秒前刷新";
+  if(s < 3600) return Math.floor(s/60) + " 分钟前刷新";
+  return Math.floor(s/3600) + " 小时前刷新";
+}
+function startLiveLoop(){
+  if(_liveTimer){ clearInterval(_liveTimer); _liveTimer = null; }
+  if(!liveOn()) return;
+  _liveTimer = setInterval(()=>{
+    if(document.visibilityState !== "visible") return;   /* 切走标签页不刷 */
+    const v = ((document.querySelector(".view.on") || {}).id || "").replace(/^view-/, "");
+    if(v === "press" && Date.now() - _lastPressAt > 280000){ try{ pressLiveRefresh(); }catch(e){} }
+    if(v === "rss" && Date.now() - _lastRssAt > 280000){ try{ rssLoad(); }catch(e){} }
+  }, 60000);   /* 每分钟检查一次，真正刷新看 5 分钟间隔 */
+  /* 每分钟更新「xx 前刷新」 */
+  setInterval(()=>{
+    const a = document.getElementById("pressLiveStat");
+    if(a && _lastPressAt) a.textContent = fmtAgo(_lastPressAt) + " · 每 5 分钟自动刷新";
+    const b = document.getElementById("rssLiveStat");
+    if(b && _lastRssAt) b.textContent = fmtAgo(_lastRssAt);
+  }, 30000);
+}
+/* 只刷「当前展开的那个源」的头条 */
+async function pressLiveRefresh(){
+  const host = document.getElementById("pressList");
+  if(!host) return null;
+  const bar = host.querySelector(".press-head-bar b");
+  const heads = window.__pressHeads;
+  const src = window.__pressCurrent;
+  if(!src) return null;
+  try{
+    const items = await pressFetchHeadlines(src.url, src.name);
+    if(items && items.length){
+      window.__pressHeads = items;
+      if(typeof pressRenderHeads === "function") pressRenderHeads(items, src.name);
+      _lastPressAt = Date.now();
+      const st = document.getElementById("pressLiveStat");
+      if(st) st.textContent = "刚刚刷新 · 每 5 分钟自动刷新";
+    }
+  }catch(e){}
+}
+async function pressRefreshAll(){
+  const st = document.getElementById("pressLiveStat");
+  if(st) st.textContent = "正在刷新头条…";
+  try{
+    await pressLiveRefresh();
+  }catch(e){}
+  _lastPressAt = Date.now();
+  if(st) st.textContent = "刚刚刷新 · 每 5 分钟自动刷新";
+  if(!window.__pressCurrent) toast("先点某家外刊的「头条」再刷新");
+}
+
 async function rssLoad(){
   rssFill();
   const url = document.getElementById("rssFeed")?.value;
@@ -5641,7 +5755,8 @@ async function rssLoad(){
     return;
   }
   _rssItems = res.json ? res.json : rssParse(res.xml);
-  if(stat) stat.textContent = _rssItems.length + " 条" + (res.via ? "（" + res.via + "）" : "");
+  _lastRssAt = Date.now();
+  if(stat) stat.textContent = _rssItems.length + " 条" + (res.via ? "（" + res.via + "）" : "") + " · " + fmtAgo(_lastRssAt);
   host.innerHTML = _rssItems.length ? _rssItems.map((it, i) => `
     <div class="rss-item">
       <div class="rss-t" onclick="rssRead(${i})">${escHtml(it.title)}</div>
@@ -5707,14 +5822,39 @@ function mangaFillSelects(){
 /* ================= 漫画阅读器（封面 → 翻页 → 点字翻译） ================= */
 let CX = { id: null, mode: "v", tapOn: true, zoom: 1, page: 0, pages: [] };
 
+let _comicLangFilter = "all";
+function comicFilter(lang){
+  _comicLangFilter = lang;
+  document.querySelectorAll("[data-cl]").forEach(b => b.classList.toggle("on", b.dataset.cl === lang));
+  comicShelfRender();
+}
 function comicShelfRender(){
   const host = document.getElementById("comicsGrid");
   if(!host) return;
   /* 先渲染用户导入的漫画（如果有），再渲染内置公版漫画 */
   renderImportedComics();
   if(!window.__comicRestored){ window.__comicRestored = 1; comicRestoreImported().then(()=>{ try{ renderImportedComics(); }catch(e){} }); }
-  const list = window.LZ_COMICS_PD || [];
-  if(!list.length){ host.innerHTML = `<div class="empty-state"><div class="empty-t">漫画未加载</div></div>`; return; }
+  const allList = window.LZ_COMICS_PD || [];
+  if(!allList.length){ host.innerHTML = `<div class="empty-state"><div class="empty-t">漫画未加载</div></div>`; return; }
+  /* 按语言筛（每张漫画标注了 lang；没标的当英文）*/
+  const want = _comicLangFilter || "all";
+  const list = want === "all" ? allList : allList.filter(c => (c.lang || "en") === want);
+  /* 筛选条按实际语言动态生成 */
+  const fil = document.getElementById("comicFilter");
+  if(fil && !fil.dataset.built){
+    const NAME = { en:"英文", zh:"中文", ja:"日文", ko:"韩文", ru:"俄文", fr:"法文",
+                   de:"德文", es:"西文", it:"意文", ar:"阿文", fa:"波斯", hi:"梵印",
+                   tr:"土文", la:"拉丁", pt:"葡文", el:"希腊" };
+    const langs = [...new Set(allList.map(c => c.lang || "en"))];
+    const order = ["en","zh","ja","ko","ru","fr","de","es","it","ar","fa","hi","tr","la","pt","el"];
+    langs.sort((a,b)=> (order.indexOf(a)<0?99:order.indexOf(a)) - (order.indexOf(b)<0?99:order.indexOf(b)));
+    fil.innerHTML = `<button class="chip on" data-cl="all" onclick="comicFilter('all')">全部</button>`
+      + langs.map(l => `<button class="chip" data-cl="${escAttr(l)}" onclick="comicFilter('${escAttr(l)}')">${escHtml(NAME[l]||l)}</button>`).join("")
+      + `<span class="tip" style="margin:0 0 0 auto" id="comicCount"></span>`;
+    fil.dataset.built = "1";
+  }
+  const cnt = document.getElementById("comicCount");
+  if(cnt) cnt.textContent = list.length + " 期 / " + new Set(list.map(c => (c.tzh || c.t))).size + " 部";
   /* 按作品分组：同一部作品的多个期合并成一张封面 */
   const groups = {};
   for(const c of list){
@@ -6761,7 +6901,19 @@ function aiThinking(logId){
   return d;
 }
 let _bcHistory = [];
-function bcBookName(){ const el = document.getElementById("bcBook"); if(el) el.textContent = "当前书：" + (curBook ? (curBook.t || curBook.id) : "（先打开一本书）"); }
+function bcBookName(){
+  const el = document.getElementById("bcBook");
+  if(el) el.textContent = "当前书：" + (curBook ? (curBook.t || curBook.id) : "（未选择）");
+  /* 没选书时：显示引导卡，禁用输入框和快捷提问 */
+  const empty = document.getElementById("bcEmpty");
+  const log = document.getElementById("bcLog");
+  const row = document.querySelector("#view-bookchat .ai-input-row");
+  const chips = document.querySelectorAll("#view-bookchat .chip");
+  if(empty) empty.style.display = curBook ? "none" : "block";
+  if(log) log.style.display = curBook ? "flex" : "none";
+  if(row) row.style.display = curBook ? "flex" : "none";
+  chips.forEach(c => { c.disabled = !curBook; c.style.opacity = curBook ? "1" : ".45"; });
+}
 /* AI 不可用时的降级：给出这本书的真实信息 + 替代路径，而不是一句"未启用" */
 function buildAiFallback(question, ctx){
   /* AI 偶尔连不上时的简短提示 + 本地至少还能做的事 */
@@ -6889,10 +7041,10 @@ function serialReset(){ _serial = { genre:_serial.genre, level:_serial.level, ch
 
 /* ================= 三栏笔记（A1） ================= */
 function notesAll(){
-  try{ return JSON.parse(localStorage.getItem(pk("notes")) || "[]"); }catch(e){ return []; }
+  try{ return JSON.parse(localStorage.getItem(pk(langKey("notes"))) || "[]"); }catch(e){ return []; }
 }
 function notesSave(list){
-  try{ localStorage.setItem(pk("notes"), JSON.stringify(list.slice(0, 500))); }catch(e){}
+  try{ localStorage.setItem(pk(langKey("notes")), JSON.stringify(list.slice(0, 500))); }catch(e){}
   renderNotes();
 }
 function noteAdd(rec){
@@ -6960,7 +7112,7 @@ function renderNotes(){
       </div>
     </div>`).join("");
 }
-function noteEdit(i, field, val){ const list = notesAll(); if(list[i]){ list[i][field] = val; try{ localStorage.setItem(pk("notes"), JSON.stringify(list)); }catch(e){} } }
+function noteEdit(i, field, val){ const list = notesAll(); if(list[i]){ list[i][field] = val; try{ localStorage.setItem(pk(langKey("notes")), JSON.stringify(list)); }catch(e){} } }
 function noteDel(i){ const list = notesAll(); list.splice(i, 1); notesSave(list); }
 
 /* ================= 单词打怪闯关 ================= */
@@ -6974,9 +7126,9 @@ function wqSetSrc(src){
   if(st) st.textContent = n ? "这组有 " + n + " 个可练的词" : "这组暂时没有可练的词";
 }
 function wqWrongBook(){
-  try{ return JSON.parse(localStorage.getItem(pk("wq_wrong")) || "[]"); }catch(e){ return []; }
+  try{ return JSON.parse(localStorage.getItem(pk(langKey("wq_wrong"))) || "[]"); }catch(e){ return []; }
 }
-function wqSaveWrong(list){ try{ localStorage.setItem(pk("wq_wrong"), JSON.stringify(list.slice(0, 300))); }catch(e){} }
+function wqSaveWrong(list){ try{ localStorage.setItem(pk(langKey("wq_wrong")), JSON.stringify(list.slice(0, 300))); }catch(e){} }
 function wqAddWrong(word, zh){
   const list = wqWrongBook();
   const hit = list.find(x => x.w === word);
@@ -7833,8 +7985,14 @@ async function loadMediaAll(input){
     if(tip) tip.textContent = "已导入 " + media.length + " 个媒体 + " + subs.length + " 条字幕（用 " + pick.name + "）";
   } else {
     if(tip) tip.textContent = media.length
-      ? "已导入媒体。没有字幕文件？可以点下面「用示例字幕练听写」，或以后再补字幕。"
+      ? "已导入媒体，但没有字幕。可以点「🎙 自动生成字幕」，或手动补一条字幕文件。"
       : "只选了字幕，没有媒体文件。";
+    /* 没字幕时给手动配对入口，而不是让用户卡在"没有素材" */
+    const out = document.getElementById("vidTip");
+    if(media.length && out){
+      out.innerHTML += ` <button class="btn ghost small" style="margin-left:8px" onclick="document.getElementById('subManual').click()">手动补字幕</button>
+        <input type="file" id="subManual" accept=".srt,.vtt,text/plain" style="display:none" onchange="loadSubtitleFile(this)">`;
+    }
   }
   /* 没有字幕但有媒体：直接进影子跟读（可单句循环听） */
   if(media.length && !subs.length){
@@ -8814,9 +8972,21 @@ async function pressHeadlines(url, name){
     return;
   }
   window.__pressHeads = heads;
+  window.__pressCurrent = { url, name };
+  pressRenderHeads(heads, name);
+  _lastPressAt = Date.now();
+  const st = document.getElementById("pressLiveStat");
+  if(st) st.textContent = "刚刚刷新 · 每 5 分钟自动刷新";
+}
+/* 渲染头条列表（首次抓取与实时刷新共用） */
+function pressRenderHeads(heads, name){
+  const host = document.getElementById("pressList");
+  if(!host) return;
   host.innerHTML = `<div class="press-head-bar">
       <b>${escHtml(name)} · 今日头条</b>
-      <button class="btn ghost small" style="margin-left:auto" onclick="renderPress()">← 返回源列表</button>
+      <span class="tip" style="margin:0 0 0 8px">${fmtAgo(_lastPressAt)}</span>
+      <button class="btn ghost small" style="margin-left:auto" onclick="pressRefreshAll()">刷新</button>
+      <button class="btn ghost small" onclick="renderPress()">← 返回源列表</button>
     </div>
     <div class="press-heads">${heads.map((h, i) => `
       <div class="press-head" onclick="pressOpenHead(${i})">
@@ -8824,11 +8994,11 @@ async function pressHeadlines(url, name){
         <div class="press-head-a">在站内精读 →</div>
       </div>`).join("")}</div>`;
 }
+/* 打开头条：直接进站内精读（之前跳到了已下线的浏览器模块） */
 function pressOpenHead(i){
   const h = (window.__pressHeads || [])[i];
   if(!h) return;
-  go('browser');
-  setTimeout(()=>{ const inp = document.getElementById('brUrl'); if(inp) inp.value = h.link; brReadMode(); }, 250);
+  pressReadMode(h.link, h.title.slice(0, 30));
 }
 
 function renderPress(){
@@ -9549,6 +9719,7 @@ function gmNew(){
   });
   cells.sort(() => Math.random() - 0.5);
   const src = document.getElementById("gmSrc"); if(src) src.textContent = gameSourceLabel();
+  const src2 = document.getElementById("gmSrc2"); if(src2) src2.textContent = gameSourceLabel();
   const total = document.getElementById("gmTotal"); if(total) total.textContent = words.length;
   const board = document.getElementById("gmBoard");
   if(!board) return;
@@ -9627,6 +9798,13 @@ function mmNew(){
   });
   MM.cards.sort(() => Math.random() - 0.5);
   const src = document.getElementById("mmSrc"); if(src) src.textContent = gameSourceLabel();
+  const spSrc = document.getElementById("spSrc"); if(spSrc) spSrc.textContent = gameSourceLabel();
+  const gkSrc = document.getElementById("gkSrc"); if(gkSrc) gkSrc.textContent = gameSourceLabel();
+  const gkLv = document.getElementById("gkLevel");
+  if(gkLv){
+    const L0 = vocabLevel();
+    gkLv.textContent = L0.level <= 2 ? "温和（会堵不会设陷阱）" : L0.level <= 4 ? "正常" : "凶狠（会连三追四）";
+  }
   const t = document.getElementById("mmTotal"); if(t) t.textContent = words.length;
   mmHud();
   const board = document.getElementById("mmBoard");
@@ -9658,6 +9836,17 @@ function mmFlip(i){
     if(MM.pairs === MM.total){ coinAdd(10, "游戏通关"); toast("🎉 全部配对完成！用了 " + MM.moves + " 步"); }
   } else {
     MM.lock = true;
+    MM.miss = (MM.miss || 0) + 1;
+    /* 错配：把这对词的英文回流生词本，并给出解释 */
+    try{
+      const enSide = (a.c.side === "en" ? a.c : (b.c && b.c.side === "en" ? b.c : null));
+      if(enSide){
+        if(typeof recordLookup === "function") recordLookup(String(enSide.text).toLowerCase());
+        const tip = document.getElementById("mmTip");
+        if(tip) tip.innerHTML = `<div class="dim">这一对没配上（第 ${MM.miss} 次）</div>`
+          + wrongExplainHTML(enSide.text, "");
+      }
+    }catch(e){}
     setTimeout(() => {
       a.el.classList.remove("open"); b.el.classList.remove("open");
       MM.lock = false;
@@ -10020,6 +10209,8 @@ function go(name){
   if(name==="game-spell") spNew();
   if(name==="game-gomoku") gkNew();
   if(name==="library"){ try{ renderStudyPath(); }catch(e){} }
+  if(name==="press" || name==="rss"){ try{ startLiveLoop(); }catch(e){} }
+  if(name==="bookchat"){ try{ bcBookName(); }catch(e){} }
   if(name==="read-list") renderReadList();
   if(name==="favorites") renderFavorites();
   if(name==="imports") renderImports();
@@ -12674,7 +12865,8 @@ function markWord(n){
 function addVocab(w){
   if(!w || store.vocab.some(v=>v.w===w)) return;
   const d = dictEntry(w);
-  const all = getSents(curBook.id);
+  /* 在游戏里加词时 curBook 是 null，之前 getSents(curBook.id) 会直接抛错 */
+  const all = (curBook && getSents(curBook.id)) || [];
   const low = String(w).toLowerCase();
   const bookId = curBook ? (sentBookIdFor(curBook) || curBook.id) : "";
   const sourceSentenceId = bookId ? (bookId + "_s" + String((sheetSent||0)+1).padStart(3,"0")) : "";
