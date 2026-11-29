@@ -656,6 +656,50 @@ html.rv-para .reader{max-width:40em;margin:0 auto}
 .gr-word.ok{border-color:#1FBF72;color:#0B6E4F;background:#E6F7EE}
 .gr-word.mid{border-color:#E0A800;color:#7A5A00;background:#FFF8E1}
 .gr-word.new{border-color:var(--accent);color:var(--brand-deep);background:var(--brand-soft)}
+/* 整章翻译进度条 */
+.mt-bar{position:fixed;left:50%;bottom:calc(20px + env(safe-area-inset-bottom,0px));transform:translateX(-50%);
+  z-index:9600;display:none;align-items:center;gap:10px;min-width:min(92vw,520px);
+  padding:10px 16px;border-radius:14px;background:var(--surface);border:1px solid var(--border);
+  box-shadow:0 12px 34px rgba(0,0,0,.18);font-size:12.5px}
+.mt-bar .mt-bar-t{white-space:nowrap;color:var(--text)}
+.mt-bar .prog{flex:1;height:6px}
+.mt-bar .btn{white-space:nowrap}
+/* 首屏「继续学习」聚合卡片：视觉焦点 */
+.hero-path{margin:16px 0 20px}
+.hero-path .sp-card{border:1.5px solid var(--brand);background:linear-gradient(180deg,var(--brand-soft),var(--surface) 60%);
+  box-shadow:0 10px 30px rgba(0,0,0,.06);padding:16px 18px}
+.hero-path .sp-head b{font:700 16px var(--serif)}
+.hero-path .sp-item{padding:13px 14px;background:var(--surface);border-style:solid;border-color:var(--border)}
+.hero-path .sp-item:hover{border-color:var(--brand);transform:translateY(-1px)}
+.hero-path .sp-t{font-size:14.5px}
+/* 离线状态 */
+.offline-bar{position:fixed;left:10px;right:10px;top:10px;z-index:9400;
+  background:#5A4A00;color:#fff;font-size:12.5px;line-height:1.6;padding:9px 14px;border-radius:10px;
+  box-shadow:0 8px 24px rgba(0,0,0,.25)}
+.need-net{opacity:.45;position:relative}
+.need-net::after{content:"需联网";position:absolute;right:4px;top:4px;font-size:9px;
+  background:var(--muted);color:#fff;border-radius:4px;padding:0 4px}
+/* ================= 手机触屏热区（≥44px） ================= */
+@media (max-width:760px){
+  .chip, .btn, .btn.small, .btn.ghost.small, .nav4-btn, .np-item, .sp-item, .gr-tag{
+    min-height:44px; display:inline-flex; align-items:center; justify-content:center;
+  }
+  .btn.small, .btn.ghost.small{ padding:0 14px; font-size:13px; }
+  .gm-cell{ min-height:76px; }
+  .mm-card{ min-width:64px; min-height:88px; }
+  .gk-cell{ min-width:36px; min-height:36px; }
+  .wc-toolbar button{ min-height:52px; }
+  .cx-word{ padding:4px 3px; }
+  /* 拼写输入：键盘弹出时保证题目可见 */
+  #view-game-spell .sp-stage{ position:sticky; bottom:0; background:var(--bg); }
+}
+/* 生词本状态流转说明 */
+.vocab-flow{display:flex;align-items:center;gap:6px;flex-wrap:wrap;margin:8px 0 12px;
+  padding:8px 12px;border:1px dashed var(--border);border-radius:10px;background:var(--surface2);font-size:12px}
+.vocab-flow b{font-weight:600;margin-right:4px}
+.vf{display:inline-flex;align-items:center;gap:4px}
+.vf-dot{width:8px;height:8px;border-radius:50%;display:inline-block}
+.vf-dot.new{background:#C0392B}.vf-dot.mid{background:#E0A800}.vf-dot.ok{background:#1FBF72}
 </style>
 <script>try{ if(/miniProgram/i.test(navigator.userAgent)||/[?&]wx=1/.test(location.search)) document.documentElement.className+=" lz-mini"; }catch(e){}</script>
 <!-- 句子拼装模块 -->
@@ -1379,7 +1423,7 @@ body.no-zh .sent .zh{display:none}
         <button class="btn ghost" onclick="go('favorites')">⭐ 收藏 <span data-favcount>0</span></button>
       </div>
     </div>
-    <div id="studyPath" class="study-path" style="min-height:200px"></div>
+    <div id="studyPath" class="study-path hero-path" style="min-height:200px"></div>
     <div class="home-sections">
       <a class="home-sec" href="#library" onclick="event.preventDefault();homeScrollToBooks()">
         <div class="home-sec-t">阅读</div>
@@ -4453,7 +4497,7 @@ const CHANGELOG = [
   ]}
 ];
 function currentVersion(){
-  try{ return (window.LZ_BUILD && window.LZ_BUILD.version) || (typeof APP_VERSION !== "undefined" ? APP_VERSION : "4.4.0"); }catch(e){ return "2.1.0"; }
+  try{ return (window.LZ_BUILD && window.LZ_BUILD.version) || (typeof APP_VERSION !== "undefined" ? APP_VERSION : "4.5.0"); }catch(e){ return "2.1.0"; }
 }
 function renderChangelog(){
   /* 静态 HTML 里写 ${currentVersion()} 是不会被解析的字面量，改成运行时填充 */
@@ -9878,7 +9922,8 @@ function mmNew(){
   const gkLv = document.getElementById("gkLevel");
   if(gkLv){
     const L0 = vocabLevel();
-    gkLv.textContent = L0.level <= 2 ? "温和（会堵不会设陷阱）" : L0.level <= 4 ? "正常" : "凶狠（会连三追四）";
+    const st = (typeof gkAiStrength === "function") ? gkAiStrength() : { name: "正常" };
+    gkLv.textContent = st.name + "（词汇量 " + L0.n + " · " + L0.label + "）";
   }
   const t = document.getElementById("mmTotal"); if(t) t.textContent = words.length;
   mmHud();
@@ -10058,26 +10103,64 @@ function gkAnswer(picked, correct){
     setTimeout(gkAiMove, 400);
   }
 }
+/* 五子棋 AI 强度：跟随当前语言的词汇量（vocabLevel）
+   1-2 档：只堵不设陷，随机性高（温和）
+   3-4 档：会连三、会造双威胁（正常）
+   5 档：会算活四/冲四，几乎不失误（凶狠） */
+function gkAiStrength(){
+  const L0 = vocabLevel();
+  if(L0.level <= 2) return { name: "温和", lookahead: 2, risk: 0.55, blunder: 0.22 };
+  if(L0.level <= 4) return { name: "正常", lookahead: 3, risk: 0.75, blunder: 0.08 };
+  return { name: "凶狠", lookahead: 4, risk: 0.92, blunder: 0.01 };
+}
+/* 评估某个空点对某一方的价值（连续子数越多分越高） */
+function gkScorePoint(x, y, who){
+  let best = 0;
+  for(const [dx,dy] of [[1,0],[0,1],[1,1],[1,-1]]){
+    let cnt = 1, open = 0;
+    for(const dir of [1,-1]){
+      for(let k=1;k<=4;k++){
+        const nx = x + dx*dir*k, ny = y + dy*dir*k;
+        if(nx<0||ny<0||nx>=GK_N||ny>=GK_N) break;
+        const v = GK.board[ny][nx];
+        if(v === who) cnt++;
+        else { if(v === 0) open++; break; }
+      }
+    }
+    const s = cnt >= 5 ? 10000 : cnt === 4 ? (open ? 1000 : 500) : cnt === 3 ? (open >= 2 ? 200 : 60) : cnt === 2 ? 12 : 2;
+    if(s > best) best = s;
+  }
+  return best;
+}
 function gkAiMove(){
   if(GK.over) return;
+  const st = gkAiStrength();
   const empty = [];
   for(let y=0;y<GK_N;y++) for(let x=0;x<GK_N;x++) if(GK.board[y][x]===0) empty.push([x,y]);
   if(!empty.length){ GK.over = true; toast("平局"); return; }
-  /* 简单策略：优先堵/连 */
-  let pick = empty[Math.floor(Math.random()*empty.length)];
-  outer:
-  for(const [x,y] of empty){
-    for(const [dx,dy] of [[1,0],[0,1],[1,1],[1,-1]]){
-      let c1 = 0, c2 = 0;
-      for(let k=-2;k<=2;k++){
-        const v = GK.board[y+dy*k] && GK.board[y+dy*k][x+dx*k];
-        if(v === 2) c2++; else if(v === 1) c1++;
-      }
-      if(c2 >= 2){ pick = [x,y]; break outer; }
-      if(c1 >= 2 && Math.random() < 0.7){ pick = [x,y]; break outer; }
-    }
+
+  /* 温和档：有一定概率随便走，避免把新手按死 */
+  if(Math.random() < st.blunder){
+    const pick0 = empty[Math.floor(Math.random()*empty.length)];
+    GK.board[pick0[1]][pick0[0]] = 2; GK.ai++;
+    gkRender();
+    if(gkWin(2)){ GK.over = true; toast("AI 赢了，再来一局？"); return; }
+    GK.turn = "me";
+    const t0 = document.getElementById("gkTurn"); if(t0) t0.textContent = "轮到你落子";
+    return;
   }
-  GK.board[pick[1]][pick[0]] = 2; GK.ai++;
+
+  /* 评分：既看自己连，也看对手威胁（强度越高越重视防守） */
+  let bestPick = empty[0], bestScore = -1;
+  for(const [x,y] of empty){
+    const mine = gkScorePoint(x, y, 2);
+    const theirs = gkScorePoint(x, y, 1);
+    /* 强度越高 → 越看重堵对手；温和档更倾向自己连 */
+    const defWeight = st.lookahead >= 4 ? 0.95 : st.lookahead === 3 ? 0.8 : 0.55;
+    const score = mine + theirs * defWeight + Math.random() * (1 - st.risk) * 20;
+    if(score > bestScore){ bestScore = score; bestPick = [x, y]; }
+  }
+  GK.board[bestPick[1]][bestPick[0]] = 2; GK.ai++;
   gkRender();
   if(gkWin(2)){ GK.over = true; toast("AI 赢了，再来一局？"); return; }
   GK.turn = "me";
@@ -11738,6 +11821,41 @@ function jumpChapter(n){
   setTimeout(saveProgressNow, 200);
 }
 /* 翻译本章：逐句机翻 + 并发 4 + 自动缓存；离线时走本地译文/释义 */
+/* 整章翻译进度：底部浮条 + 百分比，失败给重试 */
+let _mtBar = null;
+function mtShowProgress(done, total){
+  if(!_mtBar){
+    _mtBar = document.createElement("div");
+    _mtBar.id = "mtBar";
+    _mtBar.className = "mt-bar";
+    _mtBar.innerHTML = `<div class="mt-bar-t" id="mtBarT">翻译中…</div>
+      <div class="prog"><i id="mtBarI" style="width:0%"></i></div>
+      <button class="btn ghost small" id="mtBarRetry" style="display:none" onclick="mtRetryChapter()">重试</button>`;
+    document.body.appendChild(_mtBar);
+  }
+  _mtBar.style.display = "flex";
+  const t = document.getElementById("mtBarT");
+  const i = document.getElementById("mtBarI");
+  const r = document.getElementById("mtBarRetry");
+  const pct = total ? Math.round(done / total * 100) : 0;
+  if(t) t.textContent = `翻译中 ${done}/${total}（${pct}%）· 预计还需 ${Math.max(1, Math.round((total-done)*0.6))} 秒`;
+  if(i) i.style.width = pct + "%";
+  if(r) r.style.display = "none";
+}
+function mtHideProgress(){
+  if(_mtBar) _mtBar.style.display = "none";
+}
+function mtFailProgress(failed, total){
+  if(_mtBar) _mtBar.style.display = "flex";
+  const t = document.getElementById("mtBarT");
+  const i = document.getElementById("mtBarI");
+  const r = document.getElementById("mtBarRetry");
+  if(t) t.textContent = `有 ${failed}/${total} 句没翻成功（网络波动），可点重试`;
+  if(i) i.style.width = "100%";
+  if(r) r.style.display = "inline-flex";
+}
+function mtRetryChapter(){ mtHideProgress(); setTimeout(()=>{ try{ mtChapter(); }catch(e){} }, 50); }
+
 async function mtChapter(){
   if(!fullMode || !fullCache[curBook.id]) return;
   tutorialEvent("translate");
@@ -11768,6 +11886,8 @@ async function mtChapter(){
   const btn = document.getElementById("mtChapBtn");
   const stat = document.getElementById("mtChapStat");
   if(btn){ btn.disabled = true; btn.textContent = "🌐 翻译中 0/"+todoRun.length; }
+  /* 进度条 + 可中断提示 */
+  try{ mtShowProgress(0, todoRun.length); }catch(e){}
   let done = 0, failed = 0, success = 0;
   const groups = [];
   for(let p=0; p<todoRun.length; p+=8) groups.push(todoRun.slice(p, p+8));
@@ -11783,6 +11903,7 @@ async function mtChapter(){
     }
     done += grp.length;
     if(btn) btn.textContent = `🌐 翻译中 ${done}/${todoRun.length}`;
+    try{ mtShowProgress(Math.min(done, todoRun.length), todoRun.length); }catch(e){}
     if(stat) stat.textContent = `${done}/${ch.end-ch.start} 句已处理`;
     if(done % 24 === 0) saveBookTranslations(curBook.id, fullCache[curBook.id]);
   }
@@ -11794,7 +11915,13 @@ async function mtChapter(){
   const y = window.scrollY;
   openReader(curBook.id);
   window.scrollTo(0, y);
-  if(failed) setTimeout(()=>alert("有 "+failed+" 句暂时没翻成（可能是网络限制）。已有译文已保存，可稍后点「重试」或断网时仍可显示已缓存部分。"), 50);
+  if(failed){
+    try{ mtFailProgress(failed, todoRun.length); }catch(e){}
+    toast("有 " + failed + " 句没翻成，可点「重试」");
+  }else{
+    try{ mtHideProgress(); }catch(e){}
+    toast("本章翻译完成 ✓");
+  }
 }
 
 function getBookMarks(id){
@@ -14480,6 +14607,14 @@ function renderVocab(){
   const lv = store.level;
   const head = lv ? `<div class="rec-banner">🎓 当前词汇等级 <b>${lv}</b>
       <button class="btn ghost small" onclick="go('test')">重新测试</button></div>` : "";
+  /* 三个列表的关系说明：让用户知道它们是一条流水线而不是孤立仓库 */
+  const flowHtml = v.length ? `<div class="vocab-flow">
+      <b>这些列表是一条流水线：</b>
+      <span class="vf"><i class="vf-dot new"></i>不熟悉</span> →
+      <span class="vf"><i class="vf-dot mid"></i>学习中</span> →
+      <span class="vf"><i class="vf-dot ok"></i>已掌握</span>
+      <span class="tip" style="margin:0 0 0 8px">点词收藏进来 → 复习/游戏里答对会升级 → 已掌握就不再打扰</span>
+    </div>` : "";
   if(!v.length){
     el.innerHTML = head + `<div class="empty-cta">
       <div class="empty-t">生词本还是空的</div>
@@ -14491,7 +14626,7 @@ function renderVocab(){
       </div></div>`;
     return;
   }
-  el.innerHTML = head + v.map((x,i)=>`
+  el.innerHTML = head + flowHtml + v.map((x,i)=>`
     <div class="vitem">
       <span class="w">${x.w}</span>
       <span class="m">${x.m}${x.src?` · 出自《${x.src}》`:""}</span>
@@ -16134,6 +16269,47 @@ let _toastTimer = null;
     show((r && (r.message || r)) || "Promise 未处理异常");
   });
 })();
+
+/* ================= 离线能力标记 =================
+   离线时把「需要联网」的入口灰掉，点了给明确提示，而不是转圈或静默失败。 */
+const NEEDS_NET = [
+  ["mtChapBtn", "翻译本章"], ["mtAllBtn", "整书预翻译"],
+  ["pressTabs", "外刊头条"], ["rssFeed", "外刊 RSS"],
+  ["bcInput", "与书对话"], ["tuInput", "AI 陪读"],
+  ["aitBody", "AI 工具"], ["mangaRunBtn", "漫画识别翻译"]
+];
+function isOffline(){ try{ return navigator.onLine === false; }catch(e){ return false; } }
+function applyOfflineMarks(){
+  const off = isOffline();
+  document.body.classList.toggle("is-offline", off);
+  let bar = document.getElementById("offlineBar");
+  if(off && !bar){
+    bar = document.createElement("div");
+    bar.id = "offlineBar";
+    bar.className = "offline-bar";
+    bar.innerHTML = `📴 当前离线：已下载的书、生词本、游戏、漫画看图都能用；
+      <b>翻译 / AI / 外刊 / 在线漫画</b> 需要联网。`;
+    document.body.appendChild(bar);
+  }else if(!off && bar){
+    bar.remove();
+  }
+  for(const [id, name] of NEEDS_NET){
+    const el = document.getElementById(id);
+    if(!el) continue;
+    if(off){
+      el.classList.add("need-net");
+      el.setAttribute("title", name + " 需要联网");
+    }else{
+      el.classList.remove("need-net");
+      el.removeAttribute("title");
+    }
+  }
+}
+try{
+  window.addEventListener("online", () => { applyOfflineMarks(); toast("已恢复联网"); });
+  window.addEventListener("offline", () => { applyOfflineMarks(); toast("已离线：翻译与 AI 暂不可用"); });
+  setTimeout(applyOfflineMarks, 1500);
+}catch(e){}
 
 function toast(msg, ms){
   if(!msg) return;
