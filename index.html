@@ -37,7 +37,22 @@
 <script src="data/books-pg-multi2.js?v=1" defer></script>
 <script src="data/books-zh-classics.js?v=1" defer></script>
 <script src="data/wq-common.js?v=1" defer></script>
-<script src="data/comics-pd.js?v=4" defer></script>
+<!-- 漫画数据（约 240 期）改为按需加载：进入漫画区才拉，首屏不再背这个包袱 -->
+<script>
+window.lzLoadComics = function(){
+  if(window.LZ_COMICS_PD && window.LZ_COMICS_PD.length) return Promise.resolve(window.LZ_COMICS_PD);
+  if(window.__lzComicsLoading) return window.__lzComicsLoading;
+  window.__lzComicsLoading = new Promise((res)=>{
+    const s = document.createElement("script");
+    s.src = "data/comics-pd.js?v=4";
+    s.defer = true;
+    s.onload = () => res(window.LZ_COMICS_PD || []);
+    s.onerror = () => res([]);
+    document.head.appendChild(s);
+  });
+  return window.__lzComicsLoading;
+};
+</script>
 <script src="covers/index.js?v=1" defer onload="setTimeout(()=>{try{_coverSet=null;renderLibrary&&renderLibrary();}catch(e){}},50)"></script>
 <script src="data/app-version.js?v=2"></script>
 <script src="ai.js?v=7"></script>
@@ -700,6 +715,22 @@ html.rv-para .reader{max-width:40em;margin:0 auto}
 .vf{display:inline-flex;align-items:center;gap:4px}
 .vf-dot{width:8px;height:8px;border-radius:50%;display:inline-block}
 .vf-dot.new{background:#C0392B}.vf-dot.mid{background:#E0A800}.vf-dot.ok{background:#1FBF72}
+/* 数据隔离自检表 */
+.iso-table{width:100%;border-collapse:collapse;font-size:12px;margin-top:6px}
+.iso-table th,.iso-table td{border-bottom:1px solid var(--border);padding:6px 8px;text-align:left}
+.iso-table th{font-weight:600;color:var(--muted);font-size:11.5px}
+.iso-table code{font-size:11px;background:var(--surface2);padding:1px 5px;border-radius:4px;word-break:break-all}
+/* 加入生词本的轻量动效 */
+.btn.pop{animation:btnPop .38s ease-out}
+@keyframes btnPop{0%{transform:scale(.94)}55%{transform:scale(1.06)}100%{transform:scale(1)}}
+/* 无语音环境：朗读按钮灰显 */
+.tts-off{opacity:.42;cursor:not-allowed;filter:grayscale(1)}
+/* 新版本提示条 */
+.ver-tip{position:fixed;left:50%;bottom:calc(16px + env(safe-area-inset-bottom,0px));transform:translateX(-50%);
+  z-index:9500;display:flex;align-items:center;gap:10px;padding:9px 14px;border-radius:12px;
+  background:var(--brand-deep);color:#fff;font-size:12.5px;box-shadow:0 12px 30px rgba(0,0,0,.25)}
+.ver-tip .btn{background:rgba(255,255,255,.16);color:#fff;border-color:transparent}
+.ver-x{background:none;border:none;color:#fff;opacity:.7;font-size:14px;cursor:pointer}
 </style>
 <script>try{ if(/miniProgram/i.test(navigator.userAgent)||/[?&]wx=1/.test(location.search)) document.documentElement.className+=" lz-mini"; }catch(e){}</script>
 <!-- 句子拼装模块 -->
@@ -1572,13 +1603,16 @@ body.no-zh .sent .zh{display:none}
   </section>
 
   <!-- ============ AI 原创连载 ============ -->
+  <!-- AI 原创连载已下线：视图保留为空占位，避免旧书签 go('serial') 报错 -->
   <section class="view" id="view-serial">
-    <h2 class="sec">📖 历史功能</h2>
-    <div class="sub">「AI 原创连载」已下线，不再占用主界面。现在写故事请用
-      <b>更多 → AI 工具 → 📝 生词故事</b>（用你的生词生成短文，更贴合学习目标）。</div>
-    <div class="lang-row" style="margin-top:10px">
-      <button class="btn" onclick="go('aitools');aitTab&&aitTab('story')">去用生词故事</button>
-      <button class="btn ghost" onclick="go('library')">回主页</button>
+    <div class="empty-cta">
+      <div class="empty-t">这个功能已经下线了</div>
+      <div class="sub">「AI 原创连载」已由 <b>AI 工具 → 📝 生词故事</b> 取代 —— 用你自己的生词生成短文，
+        比通用续写更贴合当前学习目标。</div>
+      <div class="lang-row" style="justify-content:center;margin-top:12px">
+        <button class="btn" onclick="go('aitools');setTimeout(()=>{try{aitTab&&aitTab('story')}catch(e){}},200)">去用生词故事</button>
+        <button class="btn ghost" onclick="go('library')">回主页</button>
+      </div>
     </div>
   </section>
 
@@ -2170,7 +2204,8 @@ body.no-zh .sent .zh{display:none}
     <div class="d dim" id="shLookup" style="font-size:12px"></div></details>
   <div class="row" style="margin-top:14px">
     <button class="btn small" id="shAdd">＋ 加入生词本</button>
-    <button class="btn ghost small" onclick="speakWord()">🔊 朗读</button>
+    <button class="btn ghost small" id="shMaster" onclick="shMarkMastered()">✓ 已掌握</button>
+    <button class="btn ghost small" data-tts onclick="speakWord()">🔊 朗读</button>
     <button class="btn ghost small" id="shAsmBtn" onclick="openAssemblyForCurrentWord()" style="display:none">🧩 在句中练</button>
     <button class="btn ghost small" onclick="exportWordCard()">🖼️ 导出卡片</button>
     <a class="btn ghost small" id="shMore" onclick="showMoreMeanings(event);return false;">更多释义</a>
@@ -2180,7 +2215,7 @@ body.no-zh .sent .zh{display:none}
   <div class="wc-toolbar">
     <button onclick="wcAskAi()"><i>✨</i><span>问 AI</span></button>
     <button onclick="wcCopy()"><i>📋</i><span>复制</span></button>
-    <button onclick="speakWord()"><i>🔊</i><span>发音</span></button>
+    <button data-tts onclick="speakWord()"><i>🔊</i><span>发音</span></button>
     <button onclick="wcPhrases()"><i>🔗</i><span>识词组</span></button>
     <button onclick="wcFeedback()"><i>🚩</i><span>反馈</span></button>
     <button onclick="go('settings');closeSheet&&closeSheet()"><i>⚙️</i><span>设置</span></button>
@@ -3216,6 +3251,30 @@ const MKS = [["#FFE58F","#F3C53D"],["#B7EB8F","#7BC34A"],["#FFB8C6","#E86F87"],
    （键名加账号前缀；游客沿用无前缀旧键，兼容历史数据） */
 let ACCOUNT = null;
 try{ ACCOUNT = JSON.parse(localStorage.getItem("lz_account")||"null"); }catch(e){}
+/* ================= 大小写安全的单词归一化 =================
+   土耳其语 'İ'（U+0130）在 JS 的 toLowerCase() 下会变成 "i̇"（两个码元），
+   直接拿来做 key/去重会与 "i" 对不上，造成查不到词或重复收录。
+   这里统一：
+     · toLocaleLowerCase("tr") 处理土耳其语特有规则
+     · 再去掉组合用点（U+0307）
+     · NFC 归一化，合并等价字符 */
+function lzLower(str){
+  const s0 = String(str == null ? "" : str);
+  try{
+    let v = s0.toLowerCase();
+    /* 只有出现土耳其语特有字符时才走 tr 规则；
+       普通英文的 I 必须还是 i（否则 ISTANBUL 会变成 ıstanbul） */
+    if(/[İı]/.test(s0)){
+      try{ v = s0.toLocaleLowerCase("tr"); }catch(e){}
+    }
+    v = v.replace(/\u0307/g, "");                 /* 去掉组合用点 */
+    try{ v = v.normalize("NFC"); }catch(e){}
+    return v;
+  }catch(e){ return s0.toLowerCase(); }
+}
+/* 单词 key 统一走这里，避免各语言大小写规则不一致 */
+function wordKey(str){ return lzLower(str).trim(); }
+
 function pk(base){ return ACCOUNT ? "lz_"+ACCOUNT.name+"_"+base : "lz_"+base; }
 /* 旧版导入书迁移：localStorage(lz_imports) → IndexedDB */
 let _migratingImports = null;
@@ -4496,8 +4555,31 @@ const CHANGELOG = [
     "iOS 小程序三通道：官方订阅页 / 兑换码 / 邮箱手机号发券"
   ]}
 ];
+/* 新版本检测：拿 app-version.json 与本地内嵌版本比，不一致就提示刷新（不强制） */
+let _verChecked = false;
+async function checkNewVersion(){
+  if(_verChecked) return;
+  _verChecked = true;
+  try{
+    const r = await fetch("data/app-version.json?_=" + Date.now(), { cache: "no-store" });
+    if(!r.ok) return;
+    const j = await r.json();
+    const remote = String(j.version || "");
+    const local = String(currentVersion() || "");
+    if(!remote || !local || remote === local) return;
+    if(document.getElementById("verTip")) return;
+    const div = document.createElement("div");
+    div.id = "verTip";
+    div.className = "ver-tip";
+    div.innerHTML = `🆕 有新版本 ${escHtml(remote)}（当前 ${escHtml(local)}）
+      <button class="btn ghost small" onclick="applyUpdateNow()">立即更新</button>
+      <button class="ver-x" onclick="this.parentNode.remove()" aria-label="关闭">✕</button>`;
+    document.body.appendChild(div);
+  }catch(e){}
+}
+
 function currentVersion(){
-  try{ return (window.LZ_BUILD && window.LZ_BUILD.version) || (typeof APP_VERSION !== "undefined" ? APP_VERSION : "4.5.0"); }catch(e){ return "2.1.0"; }
+  try{ return (window.LZ_BUILD && window.LZ_BUILD.version) || (typeof APP_VERSION !== "undefined" ? APP_VERSION : "4.6.0"); }catch(e){ return "2.1.0"; }
 }
 function renderChangelog(){
   /* 静态 HTML 里写 ${currentVersion()} 是不会被解析的字面量，改成运行时填充 */
@@ -5913,7 +5995,12 @@ function comicShelfRender(){
   renderImportedComics();
   if(!window.__comicRestored){ window.__comicRestored = 1; comicRestoreImported().then(()=>{ try{ renderImportedComics(); }catch(e){} }); }
   const allList = window.LZ_COMICS_PD || [];
-  if(!allList.length){ host.innerHTML = `<div class="empty-state"><div class="empty-t">漫画未加载</div></div>`; return; }
+  if(!allList.length){
+    host.innerHTML = `<div class="empty-state"><div class="empty-t">正在加载漫画库…</div>
+      <div class="sub">首次进入需要下载约 240 期的目录（之后会缓存）。</div></div>`;
+    if(window.lzLoadComics) window.lzLoadComics().then(list => { if(list && list.length) comicShelfRender(); });
+    return;
+  }
   /* 按语言筛（每张漫画标注了 lang；没标的当英文）*/
   const want = _comicLangFilter || "all";
   const list = want === "all" ? allList : allList.filter(c => (c.lang || "en") === want);
@@ -8144,7 +8231,7 @@ function seekSub(i){
 }
 function subWord(w){
   if(!(document.getElementById("vidWordClick")?.checked)) return;
-  const low = String(w).toLowerCase();
+  const low = wordKey(w);
   const d = dictEntry(low);
   const el = document.getElementById("subOverlay");
   const txt = d ? (d[0] + " " + d[1]) : (offlineWordHint(low, "zh") || "（无本地释义，可点下方更多）");
@@ -9247,6 +9334,13 @@ function openLangPanel(){
         <button class="chip ${uiLang()===activeLang()?'on':''}" onclick="setUiLang('learn')">跟随学习语言（沉浸）</button>
         ${SHOW_LANGS.slice(0,6).map(x => `<button class="chip ${uiLang()===x.code?'on':''}" onclick="setUiLang('${x.code}')">${x.name}</button>`).join("")}
       </div>
+      <div style="font:600 13px var(--font);margin:14px 0 6px">数据隔离自检</div>
+      <div class="lang-row" style="margin-bottom:6px">
+        <button class="btn ghost small" onclick="renderDataIsolation();document.getElementById('dataIsoWrap').style.display='block'">查看当前语言的存储键</button>
+      </div>
+      <div id="dataIsoWrap" style="display:none;margin-bottom:10px">
+        <div id="dataIsoBody"></div>
+      </div>
       <div style="font:600 13px var(--font);margin:14px 0 6px">点词释义语言（母语桥接）</div>
       <div class="lang-row">
         <button class="chip ${(getPref("gloss")||"auto")==="auto"?'on':''}" onclick="setGlossLang('auto')">跟随展示语言</button>
@@ -9594,6 +9688,78 @@ function studyPath(){
   return acts.slice(0, 3);
 }
 
+/* ================= 数据隔离自检 =================
+   不用 DevTools 也能确认「生词本 / 错词本 / 游戏进度」是否按语言隔离：
+   列出当前语言下各键的实际 localStorage key 与条数。 */
+function dataIsolationReport(){
+  const rows = [];
+  const keys = [
+    ["生词本", "vocab"], ["错词本", "wq_wrong"], ["词汇测试等级", "level"],
+    ["学习币", "coins"], ["三栏笔记", "notes"], ["语法本", "grammar_saved"],
+    ["金句", "sentcol"], ["阅读记录", "rdstats"]
+  ];
+  for(const [label, base] of keys){
+    let n = 0, raw = null;
+    try{ raw = localStorage.getItem(pk(langKey(base))); }catch(e){}
+    if(raw){
+      try{
+        const v = JSON.parse(raw);
+        n = Array.isArray(v) ? v.length : (v && typeof v === "object" ? Object.keys(v).length : 1);
+      }catch(e){ n = 1; }
+    }
+    rows.push({ label, key: pk(langKey(base)), n });
+  }
+  return { lang: activeLang(), rows };
+}
+async function renderDataIsolation(){
+  const host = document.getElementById("dataIsoBody");
+  if(!host) return;
+  const r = dataIsolationReport();
+  host.innerHTML = `<div class="tip" style="margin:0 0 8px">当前学习语言：<b>${escHtml(r.lang)}</b>
+      —— 换一门语言后，下面每个键的尾部都会变成新语言代码，数据互不覆盖。</div>
+    <table class="iso-table"><thead><tr><th>数据（localStorage）</th><th>存储键</th><th>条数</th></tr></thead><tbody>
+    ${r.rows.map(x => `<tr><td>${escHtml(x.label)}</td><td><code>${escHtml(x.key)}</code></td><td>${x.n}</td></tr>`).join("")}
+    </tbody></table>
+    <div class="tip" id="isoIdb" style="margin:12px 0 0">正在统计 IndexedDB…</div>`;
+  /* IndexedDB 侧：按 lang 索引统计当前语言的条数 */
+  try{
+    const db = await openIDB();
+    const out = [];
+    for(const name of ["books", "imports", "kv", "games"]){
+      if(!db.objectStoreNames.contains(name)) continue;
+      const n = await new Promise(res => {
+        try{
+          const tx = db.transaction(name, "readonly");
+          const st = tx.objectStore(name);
+          let cnt = 0;
+          const src = st.indexNames.contains("lang") ? st.index("lang") : st;
+          const req = st.indexNames.contains("lang")
+            ? src.openCursor(IDBKeyRange.only(r.lang))
+            : src.openCursor();
+          req.onsuccess = ev => {
+            const c = ev.target.result;
+            if(!c) return res(cnt);
+            /* 没有 lang 索引时手动筛（同时接受 lang 为 null 的旧记录） */
+            const v = c.value || {};
+            if(st.indexNames.contains("lang") || v.lang === r.lang || v.lang == null) cnt++;
+            c.continue();
+          };
+          req.onerror = () => res(-1);
+        }catch(e){ res(-1); }
+      });
+      out.push({ name, n });
+    }
+    const el = document.getElementById("isoIdb");
+    if(el) el.innerHTML = `<b>IndexedDB（按 lang 索引过滤）</b>
+      <table class="iso-table" style="margin-top:6px"><thead><tr><th>表</th><th>当前语言条数</th><th>lang 索引</th></tr></thead><tbody>
+      ${out.map(x => `<tr><td>${escHtml(x.name)}</td><td>${x.n < 0 ? "读取失败" : x.n}</td><td>有</td></tr>`).join("")}
+      </tbody></table>`;
+  }catch(e){
+    const el = document.getElementById("isoIdb");
+    if(el) el.textContent = "IndexedDB 读取失败：" + (e && e.message);
+  }
+}
+
 function renderStudyPath(){
   const host = document.getElementById("studyPath");
   if(!host) return;
@@ -9813,7 +9979,7 @@ function gameReviewToReview(ws){
   try{
     const st = wordStates();
     for(const w of (ws || [])){
-      const low = String(w).toLowerCase();
+      const low = wordKey(w);
       const k = "st_" + low;
       if(!st[k]) { st[k] = { w: low, st: 1, n: 1, at: Date.now() }; n++; }
       else if(st[k].st === 2) { st[k].st = 1; st[k].at = Date.now(); n++; }
@@ -9898,7 +10064,7 @@ function gmPick(i){
     /* 错配的词回流生词本（提高复习优先级） */
     try{
       const wrongC = a.c.side === "en" ? a.c : b.c;
-      const lc = wrongC.text.toLowerCase();
+      const lc = wordKey(wrongC.text);
       if(typeof recordLookup === "function") recordLookup(lc);
     }catch(e){}
   }
@@ -9961,7 +10127,7 @@ function mmFlip(i){
     try{
       const enSide = (a.c.side === "en" ? a.c : (b.c && b.c.side === "en" ? b.c : null));
       if(enSide){
-        if(typeof recordLookup === "function") recordLookup(String(enSide.text).toLowerCase());
+        if(typeof recordLookup === "function") recordLookup(wordKey(enSide.text));
         const tip = document.getElementById("mmTip");
         if(tip) tip.innerHTML = `<div class="dim">这一对没配上（第 ${MM.miss} 次）</div>`
           + wrongExplainHTML(enSide.text, "");
@@ -10098,7 +10264,7 @@ function gkAnswer(picked, correct){
       const ans2 = document.getElementById("gkTip");
       if(ans2) ans2.innerHTML = wrongExplainHTML(correct, picked);
     }catch(e){}
-    try{ if(typeof recordLookup === "function") recordLookup(String(correct).toLowerCase()); }catch(e){}
+    try{ if(typeof recordLookup === "function") recordLookup(wordKey(correct)); }catch(e){}
     GK.turn = "ai";
     setTimeout(gkAiMove, 400);
   }
@@ -10367,7 +10533,12 @@ function go(name){
   if(name==="bookchat") bcBookName();
   if(name==="tutor"){ renderTutorScenes(); if(!_tuHistory.length) tuStart(); }
   if(name==="serial") renderSerialControls();
-  if(name==="manga"){ mangaFillSelects(); comicShelfRender(); try{ comicTab(_comicTab || "browse"); }catch(e){} }
+  if(name==="manga"){
+    mangaFillSelects();
+    const ready = (window.lzLoadComics ? window.lzLoadComics() : Promise.resolve([]));
+    Promise.resolve(ready).then(()=>{ try{ comicShelfRender(); comicTab(_comicTab || "browse"); }catch(e){} });
+    comicShelfRender();
+  }
   if(name==="rss"){ rssFill(); if(!_rssItems.length) rssLoad(); }
   if(name==="aitools") renderAitBody();
   if(name==="game-match") gmNew();
@@ -12112,7 +12283,7 @@ function openReader(id){
         <button class="btn ghost small" id="zhToggle" onclick="toggleZh()">${store.showzh?"中文对照：开":"中文对照：关"}</button>
         <button class="btn ghost small" onclick="toggleMode()">阅读方式：${store.mode==="para"?"整段":store.mode==="page"?"翻页书":"逐句"} ▾</button>
         <button class="btn ghost small" onclick="toggleDecompose()">${decomposeOn?"🧩 拆解当前句：开":"🧩 拆解当前句：关"}</button>
-        <button class="btn ghost small" id="listenBtn" onclick="listenToggle()">🎧 听书</button>
+        <button class="btn ghost small" id="listenBtn" data-tts onclick="listenToggle()">🎧 听书</button>
         <button class="btn ghost small" onclick="downloadBook('${id}')">📶 离线本书</button>
         <select class="btn ghost small" id="ttsRate" onchange="setPref('ttsrate',this.value)" title="听书语速" style="padding:6px 8px">
           <option value="0.7"${getPref("ttsrate")==="0.7"?" selected":""}>🐢 0.7x</option>
@@ -12932,6 +13103,7 @@ function renderZhSheet(low, word, ctxEn){
     const alreadyIn = store.vocab.some(v => v.w === low);
     addBtn.disabled = alreadyIn;
     addBtn.textContent = alreadyIn ? "✓ 已在生词本" : "＋ 加入生词本";
+    addBtn.classList.toggle("pop", !!alreadyIn);
     addBtn.onclick = () => addVocab(low);
   }
   const more = document.getElementById("shMore");
@@ -13077,7 +13249,7 @@ function addVocab(w){
   const d = dictEntry(w);
   /* 在游戏里加词时 curBook 是 null，之前 getSents(curBook.id) 会直接抛错 */
   const all = (curBook && getSents(curBook.id)) || [];
-  const low = String(w).toLowerCase();
+  const low = wordKey(w);
   const bookId = curBook ? (sentBookIdFor(curBook) || curBook.id) : "";
   const sourceSentenceId = bookId ? (bookId + "_s" + String((sheetSent||0)+1).padStart(3,"0")) : "";
   store.vocab = [{
@@ -14385,15 +14557,59 @@ async function transDef(el){
 
 /* TTS 朗读（浏览器自带语音合成） */
 const TTS_VOICE = { en:"en-US", de:"de-DE", fr:"fr-FR", it:"it-IT", es:"es-ES", ja:"ja-JP", ko:"ko-KR", zh:"zh-CN" };
-function speakText(text, lang){ try{
-  speechSynthesis.cancel();
-  const u = new SpeechSynthesisUtterance(text);
-  const lc = activeLang();
-  u.lang = lang || TTS_VOICE[lc] || "en-US";
-  const rate = Number(getPref("ttsrate") || 1);
-  u.rate = rate > 0 ? rate : 1;
-  speechSynthesis.speak(u);
-}catch(e){ alert("当前浏览器不支持语音朗读"); } }
+/* 语音能力探测：有的环境 speechSynthesis 存在但一个语音都没有（Linux 无 TTS 引擎、
+   iOS 低电量模式等），直接 speak() 会静默无声，用户以为按钮坏了。 */
+let _ttsState = null;
+function ttsReady(){
+  if(_ttsState !== null) return _ttsState;
+  try{
+    if(!('speechSynthesis' in window) || typeof SpeechSynthesisUtterance === "undefined"){ _ttsState = false; return false; }
+    /* getVoices 在部分浏览器首帧为空，异步补一次 */
+    const v = speechSynthesis.getVoices();
+    _ttsState = (v && v.length > 0) ? true : null;   /* null = 还没判定出来 */
+    if(_ttsState === null){
+      try{
+        speechSynthesis.addEventListener("voiceschanged", function once(){
+          _ttsState = (speechSynthesis.getVoices() || []).length > 0;
+          speechSynthesis.removeEventListener("voiceschanged", once);
+        });
+      }catch(e){}
+    }
+    return _ttsState !== false;
+  }catch(e){ _ttsState = false; return false; }
+}
+function applyTtsAvailability(){
+  const ok = ttsReady() !== false;
+  document.querySelectorAll("[data-tts]").forEach(b => {
+    b.classList.toggle("tts-off", !ok);
+    if(!ok) b.setAttribute("title", "当前浏览器没有可用语音，朗读不可用");
+    else b.removeAttribute("title");
+  });
+  return ok;
+}
+function speakText(text, lang){
+  if(!text) return;
+  if(ttsReady() === false){
+    toast("当前浏览器没有可用语音（可能未安装语音包），朗读不可用");
+    return;
+  }
+  let started = false;
+  try{
+    speechSynthesis.cancel();
+    const u = new SpeechSynthesisUtterance(text);
+    const lc = activeLang();
+    u.lang = lang || TTS_VOICE[lc] || "en-US";
+    const rate = Number(getPref("ttsrate") || 1);
+    u.rate = rate > 0 ? rate : 1;
+    u.onstart = () => { started = true; };
+    u.onerror = (e) => {
+      if(!started) toast("语音播放失败，可能是浏览器限制或缺少语音包");
+    };
+    speechSynthesis.speak(u);
+    /* 1 秒内没开始 → 认为失败，给一次提示（避免一直"播放中"） */
+    setTimeout(() => { if(!started && text) { try{ speechSynthesis.cancel(); }catch(e){} } }, 1500);
+  }catch(e){ toast("当前浏览器不支持语音朗读"); }
+}
 function speak(i){ speakText(getSents(curBook.id)[i].en); }
 /* ============ 听书模式：连续朗读整章，可后台播放（移动端支持时） ============ */
 let _listen = { on:false, idx:0, rate:1 };
@@ -14600,6 +14816,21 @@ function afterTest(){ fLv="all"; fGenre="all"; go("library"); }
 /* =====================================================
   十一、生词本
 ===================================================== */
+/* 词卡里一键标记「已掌握」：直接写 wordstate=2，之后游戏/复习不再拿它出题 */
+function shMarkMastered(){
+  const w = (typeof sheetWord !== "undefined" && sheetWord) ? sheetWord : "";
+  if(!w){ toast("没有选中的词"); return; }
+  const low = wordKey(w);
+  try{
+    const st = wordStates();
+    st["st_" + low] = { w: low, st: 2, n: (st["st_" + low] && st["st_" + low].n) || 1, at: Date.now() };
+    localStorage.setItem(pk(langKey("wordstate")), JSON.stringify(st));
+    const btn = document.getElementById("shMaster");
+    if(btn){ btn.textContent = "✓ 已标记掌握"; btn.disabled = true; }
+    toast("已标记为「已掌握」：复习和游戏不再考它");
+  }catch(e){ toast("标记失败"); }
+}
+
 function renderVocab(){
   const v = store.vocab;
   document.getElementById("vocabCount").textContent = v.length ? `共 ${v.length} 词` : "";
@@ -16309,6 +16540,8 @@ try{
   window.addEventListener("online", () => { applyOfflineMarks(); toast("已恢复联网"); });
   window.addEventListener("offline", () => { applyOfflineMarks(); toast("已离线：翻译与 AI 暂不可用"); });
   setTimeout(applyOfflineMarks, 1500);
+  setTimeout(() => { try{ applyTtsAvailability(); }catch(e){} }, 2000);
+  setTimeout(() => { try{ checkNewVersion(); }catch(e){} }, 6000);
 }catch(e){}
 
 function toast(msg, ms){
